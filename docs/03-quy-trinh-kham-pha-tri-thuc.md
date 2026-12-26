@@ -37,6 +37,7 @@ Hai tính chất chính (Fayyad 1996): quy trình **lặp** (có thể quay lạ
 
 - Bước 1–4 đều là **tiền xử lý**; bước 5 là lõi; bước 6–7 biến mẫu thành tri thức.
 - Thứ tự bước 1–4 không cứng. Nhiều dự án chọn lọc trước để đỡ phải làm sạch dữ liệu không dùng.
+- Cách chọn phép biến đổi ở bước 4: [note 7](../notes/buoi-01/07-phep-bien-doi-va-phan-phoi-chuan.md).
 - Khi có học có giám sát, phải **chia train/test trước** mọi bước cần `fit`; xem [note 4](../notes/buoi-01/04-ky-thuat-tien-xu-ly.md), mục 4.1.
 
 ## 3. So sánh các mô hình quy trình

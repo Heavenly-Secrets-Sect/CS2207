@@ -29,6 +29,9 @@ DOI và URL kiểm ngày 26/12/2026. Đây là tài liệu nền do người h�
 | Geng, Hamilton (2006). *Interestingness measures for data mining: A survey*. ACM Computing Surveys 38(3) | Chọn thước đo cho mẫu | [DOI](https://doi.org/10.1145/1132960.1132963) |
 | Chen và cộng sự (2012). *Data mining for the online retail industry*. J. Database Marketing & Customer Strategy Management 19(3), 197–208 | Phân khúc khách bằng RFM | [DOI](https://doi.org/10.1057/dbm.2012.17) |
 | Rubin (1976). *Inference and missing data*. Biometrika 63(3), 581–592 | Nền tảng về cơ chế thiếu dữ liệu | [DOI](https://doi.org/10.1093/biomet/63.3.581) |
+| Box, Cox (1964). *An Analysis of Transformations*. JRSS Series B 26(2), 211–243 | Phép biến đổi Box-Cox | [DOI](https://doi.org/10.1111/j.2517-6161.1964.tb00553.x) |
+| Yeo, Johnson (2000). *A new family of power transformations to improve normality or symmetry*. Biometrika 87(4), 954–959 | Mở rộng cho số 0 và số âm | [DOI](https://doi.org/10.1093/biomet/87.4.954) |
+| Shapiro, Wilk (1965). *An analysis of variance test for normality*. Biometrika 52(3–4), 591–611 | Kiểm định tính chuẩn | [DOI](https://doi.org/10.1093/biomet/52.3-4.591) |
 | Chawla và cộng sự (2002). *SMOTE*. JAIR 16, 321–357 | Tăng mẫu lớp hiếm | [DOI](https://doi.org/10.1613/jair.953) |
 | Micci-Barreca (2001). *A preprocessing scheme for high-cardinality categorical attributes*. SIGKDD Explorations 3(1), 27–32 | Target encoding | [DOI](https://doi.org/10.1145/507533.507538) |
 | García và cộng sự (2016). *Big data preprocessing: methods and prospects*. Big Data Analytics 1(1) | Tổng quan tiền xử lý dữ liệu lớn | [DOI](https://doi.org/10.1186/s41044-016-0014-0) |

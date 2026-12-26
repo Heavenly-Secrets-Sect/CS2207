@@ -2,7 +2,7 @@
 
 > Ngày học: _chưa điền_. Buổi sau: buổi 2 (chưa tạo thư mục).
 
-**Trạng thái:** repo chưa có đề cương và slide. Note 1–6 là kiến thức nền theo giáo trình phổ biến, **không phải** nội dung đã xác nhận của buổi học. Khi có slide, đối chiếu rồi sửa lại.
+**Trạng thái:** repo chưa có đề cương và slide. Note 1–7 là kiến thức nền theo giáo trình phổ biến, **không phải** nội dung đã xác nhận của buổi học. Khi có slide, đối chiếu rồi sửa lại.
 
 ## Các note
 
@@ -15,6 +15,7 @@
 | 4 | [`04-ky-thuat-tien-xu-ly.md`](04-ky-thuat-tien-xu-ly.md) | **Preprocessing**: giá trị thiếu, binning, IQR, χ², rút gọn, mã hóa, mất cân bằng, thí nghiệm rò rỉ | Có nội dung |
 | 5 | [`05-cac-bai-toan-khai-thac.md`](05-cac-bai-toan-khai-thac.md) | **Data mining tasks**: phân lớp, hồi quy, luật kết hợp, phân cụm, ngoại lai; ví dụ tính và cách đánh giá | Có nội dung |
 | 6 | [`06-ocr-htr-htg.md`](06-ocr-htr-htg.md) | **OCR, HTR, HTG**: khái niệm, quy trình, CTC, các thế hệ mô hình, sinh chữ viết tay, CER/WER, tiếng Việt, paper KDD liên quan | Có nội dung |
+| 7 | [`07-phep-bien-doi-va-phan-phoi-chuan.md`](07-phep-bien-doi-va-phan-phoi-chuan.md) | **Phép biến đổi và phân phối chuẩn**: quy tắc 68–95–99,7, định lý giới hạn trung tâm, kiểm tra tính chuẩn, log, Box-Cox, Yeo-Johnson, quantile; so sánh trên dữ liệu thật; hình 2D/3D; liên hệ các bài toán Data Mining và repo `math-for-ml` | Có nội dung |
 
 Số liệu Online Retail trong note 3–5 tạo bằng [`code/online_retail.py`](code/online_retail.py).
 
@@ -33,6 +34,7 @@ Tài liệu tham khảo: [`docs/02-tai-lieu-tham-khao.md`](../../docs/02-tai-lie
 - [ ] Kể được 7 bước khám phá tri thức theo thứ tự.
 - [ ] Trình bày được quy trình KDD trên một bộ dữ liệu cụ thể.
 - [ ] Phân biệt MCAR, MAR, MNAR; tính được binning, IQR, χ².
+- [ ] Dùng được quy tắc 68–95–99,7 và z-score; giải thích vì sao z-score không làm dữ liệu thành chuẩn; chọn được phép biến đổi cho dữ liệu lệch.
 - [ ] Phân biệt OCR, HTR, HTG; tính được CER, WER và biết phải chuẩn hóa Unicode.
 - [ ] Tính được information gain, precision, recall, F1 và chạy tay k-means.
 
@@ -46,5 +48,5 @@ Tài liệu tham khảo: [`docs/02-tai-lieu-tham-khao.md`](../../docs/02-tai-lie
 - [ ] Ghi lại phân công và đóng góp của từng thành viên ngay từ đầu, để đưa vào báo cáo 4 trang.
 - [ ] Làm **demo thực nghiệm (bắt buộc)**; kiểm tra code và dữ liệu của paper chạy được trước khi chốt paper.
 - [ ] Chuẩn bị đồ án để thuyết trình **tuần 12–15**.
-- [ ] Đối chiếu note 1–6 với slide.
+- [ ] Đối chiếu note 1–7 với slide.
 - [ ] Đọc Fayyad và cộng sự (1996) và chương 1 của một giáo trình.

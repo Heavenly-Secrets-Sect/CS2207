@@ -101,7 +101,7 @@ Xác nhận xong điểm nào thì tick, rồi sửa lại mục 0.1, 0.2 và [`
 
 - [ ] Ngày học buổi 1, tên giảng viên, số tín chỉ.
 - [ ] File đề cương, chuẩn đầu ra, nội dung từng buổi.
-- [ ] Slide và nội dung giảng buổi 1. Note 1–6 là kiến thức nền, chưa đối chiếu với bài giảng.
+- [ ] Slide và nội dung giảng buổi 1. Note 1–7 là kiến thức nền, chưa đối chiếu với bài giảng.
 
 ## 0.6. Khác biệt so với đề cương
 

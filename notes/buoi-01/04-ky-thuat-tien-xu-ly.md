@@ -94,7 +94,7 @@ Kỳ vọng = tổng hàng × tổng cột / tổng chung, ví dụ 450 × 300 /
 | Target encoding | Định danh nhiều giá trị (Micci-Barreca 2001) | **Rất dễ rò rỉ**, phải tính trong từng fold |
 | Tách ngày giờ | Có chu kỳ | Tháng 12 và 1 gần nhau: dùng sin/cos |
 
-So sánh min-max, z-score, robust: [note 2](02-du-lieu-va-tien-xu-ly.md), mục 2.4.
+So sánh min-max, z-score, robust: [note 2](02-du-lieu-va-tien-xu-ly.md), mục 2.4. Box-Cox, Yeo-Johnson và phân phối chuẩn: [note 7](07-phep-bien-doi-va-phan-phoi-chuan.md).
 
 **Tác động thực tế trên Online Retail.** Phân cụm khách theo RFM, đều đã z-score, k = 2:
 
