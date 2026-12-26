@@ -88,7 +88,7 @@ Hai dòng đầu là cùng một cặp: lift như nhau nhưng confidence khác, 
 | FP-Growth | Nén vào cây FP, không sinh ứng viên |
 | Eclat | Lưu danh sách giao dịch theo mục rồi lấy giao |
 
-**Mẫu tuần tự** thêm thứ tự thời gian, ví dụ mua điện thoại rồi mua ốp lưng trong 30 ngày. Thuật toán: GSP, PrefixSpan.
+**Mẫu tuần tự** thêm thứ tự thời gian, ví dụ mua điện thoại rồi mua ốp lưng trong 30 ngày. Thuật toán: GSP, PrefixSpan. Chi tiết và ví dụ tính tay cho cả itemset lẫn mẫu tuần tự: [note 14](14-itemset-va-mau-tuan-tu.md).
 
 ## 5.5. Phân cụm
 

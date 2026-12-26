@@ -70,7 +70,121 @@ DOI và URL kiểm ngày 26/12/2026. Đây là tài liệu nền do người h�
 | Pippi và cộng sự (2023). *HWD* | Thước đo riêng cho HTG | [arXiv](https://arxiv.org/abs/2310.20316) |
 | Heusel và cộng sự (2017). *GANs Trained by a Two Time-Scale Update Rule…* | FID | [arXiv](https://arxiv.org/abs/1706.08500) |
 
+## B3. Model-centric và data-centric AI (note 8, 9)
+
+| Bài | Vì sao đọc | Liên kết |
+|---|---|---|
+| Zha và cộng sự (2025). *Data-centric Artificial Intelligence: A Survey*. ACM Computing Surveys 57(5), 1–42 | Tổng quan, có so sánh với model-centric. **Đọc trước** | [DOI](https://doi.org/10.1145/3711118), [arXiv](https://arxiv.org/abs/2303.10158) |
+| Zha và cộng sự (2023). *Data-centric AI: Techniques and Future Perspectives*. KDD, 5839–5840 | Bài hướng dẫn tại KDD 2023 | [DOI](https://doi.org/10.1145/3580305.3599553) |
+| Jarrahi, Memariani, Guha (2023). *The Principles of Data-Centric AI*. CACM 66(8), 84–92 | Sáu nguyên tắc, bản dễ đọc | [DOI](https://doi.org/10.1145/3571724), [arXiv](https://arxiv.org/abs/2211.14611) |
+| Sambasivan và cộng sự (2021). *"Everyone wants to do the model work, not the data work"*. CHI, 1–15 | Hậu quả của việc chỉ lo mô hình | [DOI](https://doi.org/10.1145/3411764.3445518) |
+| Northcutt, Athalye, Mueller (2021). *Pervasive Label Errors in Test Sets Destabilize ML Benchmarks* | Nhãn sai trong tập test chuẩn | [arXiv](https://arxiv.org/abs/2103.14749) |
+| Northcutt, Jiang, Chuang (2021). *Confident Learning: Estimating Uncertainty in Dataset Labels*. JAIR 70, 1373–1411 | Cách tìm nhãn sai có hệ thống | [DOI](https://doi.org/10.1613/jair.1.12125), [arXiv](https://arxiv.org/abs/1911.00068) |
+| Grinsztajn, Oyallon, Varoquaux (2022). *Why do tree-based models still outperform deep learning on tabular data?* NeurIPS, 507–520 | Chọn mô hình cho dữ liệu bảng | [DOI](https://doi.org/10.52202/068431-0037), [arXiv](https://arxiv.org/abs/2207.08815) |
+| Hoffmann và cộng sự (2022). *Training Compute-Optimal Large Language Models* | Tăng mô hình và dữ liệu cùng nhau | [arXiv](https://arxiv.org/abs/2203.15556) |
+| Whang và cộng sự (2023). *Data collection and quality challenges in deep learning: a data-centric AI perspective*. VLDB Journal 32(4), 791–813 | Góc nhìn từ cộng đồng cơ sở dữ liệu | [DOI](https://doi.org/10.1007/s00778-022-00775-9) |
+| Ratner và cộng sự (2017). *Snorkel*. PVLDB 11(3), 269–282 | Weak supervision | [DOI](https://doi.org/10.14778/3157794.3157797), [arXiv](https://arxiv.org/abs/1711.10160) |
+| Settles (2012). *Active Learning* | Sách ngắn về active learning | [DOI](https://doi.org/10.1007/978-3-031-01560-1) |
+| Schelter và cộng sự (2018). *Automating large-scale data quality verification*. PVLDB 11(12), 1781–1794 | Viết "unit test" cho dữ liệu | [DOI](https://doi.org/10.14778/3229863.3229867) |
+| Gama và cộng sự (2014). *A survey on concept drift adaptation*. ACM Computing Surveys 46(4), 1–37 | Phân phối đổi theo thời gian | [DOI](https://doi.org/10.1145/2523813) |
+| Gebru và cộng sự (2021). *Datasheets for datasets*. CACM 64(12), 86–92 | Mẫu tài liệu mô tả dữ liệu | [DOI](https://doi.org/10.1145/3458723), [arXiv](https://arxiv.org/abs/1803.09010) |
+| Lee và cộng sự (2021). *Deduplicating Training Data Makes Language Models Better* | Khử trùng dữ liệu LLM | [arXiv](https://arxiv.org/abs/2107.06499) |
+| Zhou và cộng sự (2023). *LIMA: Less Is More for Alignment* | Ít dữ liệu nhưng chọn kỹ | [arXiv](https://arxiv.org/abs/2305.11206) |
+
+## B4. Data valuation (note 10)
+
+| Bài | Vì sao đọc | Liên kết |
+|---|---|---|
+| Ghorbani, Zou (2019). *Data Shapley: Equitable Valuation of Data for Machine Learning* | Data Shapley, TMC-Shapley. **Đọc trước** | [arXiv](https://arxiv.org/abs/1904.02868) |
+| Jia và cộng sự (2019). *Efficient task-specific data valuation for nearest neighbor algorithms*. PVLDB 12(11), 1610–1623 | KNN-Shapley | [DOI](https://doi.org/10.14778/3342263.3342637), [arXiv](https://arxiv.org/abs/1908.08619) |
+| Sim, Xu, Low (2022). *Data Valuation in Machine Learning: "Ingredients", Strategies, and Open Challenges*. IJCAI, 5607–5614 | Khảo sát ngắn | [DOI](https://doi.org/10.24963/ijcai.2022/782) |
+| Pei (2022). *A Survey on Data Pricing: From Economics to Data Science*. IEEE TKDE 34(10), 4586–4608 | Định giá dữ liệu theo góc kinh tế | [DOI](https://doi.org/10.1109/TKDE.2020.3045927) |
+| Koh, Liang (2017). *Understanding Black-box Predictions via Influence Functions* | Influence function | [arXiv](https://arxiv.org/abs/1703.04730) |
+| Kwon, Zou (2021). *Beta Shapley* | Giảm nhiễu của Data Shapley | [arXiv](https://arxiv.org/abs/2110.14049) |
+| Wang, Jia (2022). *Data Banzhaf* | Thứ hạng bền với nhiễu | [arXiv](https://arxiv.org/abs/2205.15466) |
+| Pruthi và cộng sự (2020). *Estimating Training Data Influence by Tracing Gradient Descent* | TracIn | [arXiv](https://arxiv.org/abs/2002.08484) |
+| Park và cộng sự (2023). *TRAK: Attributing Model Behavior at Scale* | Mạng lớn | [arXiv](https://arxiv.org/abs/2303.14186) |
+| Yoon, Arik, Pfister (2019). *Data Valuation using Reinforcement Learning* | DVRL | [arXiv](https://arxiv.org/abs/1909.11671) |
+| Just và cộng sự (2023). *LAVA: Data Valuation without Pre-Specified Learning Algorithms* | Không phụ thuộc mô hình | [arXiv](https://arxiv.org/abs/2305.00054) |
+| Wang và cộng sự (2024). *Data Shapley in One Training Run* | Chỉ huấn luyện một lần | [arXiv](https://arxiv.org/abs/2406.11011) |
+| Jiang và cộng sự (2023). *OpenDataVal: a Unified Benchmark for Data Valuation* | Thư viện và chuẩn so sánh | [arXiv](https://arxiv.org/abs/2306.10577) |
+
+## B5. Shapley và SHAP (note 11)
+
+| Bài | Vì sao đọc | Liên kết |
+|---|---|---|
+| Rozemberczki và cộng sự (2022). *The Shapley Value in Machine Learning*. IJCAI, 5572–5579 | Khảo sát ngắn mọi cách dùng. **Đọc trước** | [DOI](https://doi.org/10.24963/ijcai.2022/778), [arXiv](https://arxiv.org/abs/2202.05594) |
+| Shapley (1953). *A Value for n-Person Games*. Contributions to the Theory of Games II, 307–318 | Bài gốc | [DOI](https://doi.org/10.1515/9781400881970-018) |
+| Lundberg, Lee (2017). *A Unified Approach to Interpreting Model Predictions* | SHAP, KernelSHAP | [arXiv](https://arxiv.org/abs/1705.07874) |
+| Lundberg và cộng sự (2020). *From local explanations to global understanding with explainable AI for trees*. Nature Machine Intelligence 2(1), 56–67 | TreeSHAP | [DOI](https://doi.org/10.1038/s42256-019-0138-9), [arXiv](https://arxiv.org/abs/1802.03888) (bản trước, 2018) |
+| Štrumbelj, Kononenko (2014). *Explaining prediction models and individual predictions with feature contributions*. KAIS 41(3), 647–665 | Lấy mẫu thứ tự cho đặc trưng | [DOI](https://doi.org/10.1007/s10115-013-0679-x) |
+| Castro, Gómez, Tejada (2009). *Polynomial calculation of the Shapley value based on sampling*. Computers & Operations Research 36(5), 1726–1730 | Ước lượng Monte Carlo | [DOI](https://doi.org/10.1016/j.cor.2008.04.004) |
+| Aas, Jullum, Løland (2021). *Explaining individual predictions when features are dependent*. Artificial Intelligence 298, 103502 | Đặc trưng tương quan | [DOI](https://doi.org/10.1016/j.artint.2021.103502), [arXiv](https://arxiv.org/abs/1903.10464) |
+| Sundararajan, Najmi (2019). *The many Shapley values for model explanation* | Vì sao có nhiều phiên bản SHAP | [arXiv](https://arxiv.org/abs/1908.08474) |
+| Kumar và cộng sự (2020). *Problems with Shapley-value-based explanations as feature importance measures* | Phê bình | [arXiv](https://arxiv.org/abs/2002.11097) |
+| Slack và cộng sự (2020). *Fooling LIME and SHAP*. AIES, 180–186 | Có thể đánh lừa SHAP | [DOI](https://doi.org/10.1145/3375627.3375830), [arXiv](https://arxiv.org/abs/1911.02508) |
+
+## B6. Phương pháp model-agnostic (note 12)
+
+| Bài | Vì sao đọc | Liên kết |
+|---|---|---|
+| Molnar. *Interpretable Machine Learning* | Sách miễn phí, có đủ các phương pháp. **Đọc trước** | [Trang sách](https://christophm.github.io/interpretable-ml-book/) |
+| Ribeiro, Singh, Guestrin (2016). *"Why Should I Trust You?"*. KDD, 1135–1144 | LIME | [DOI](https://doi.org/10.1145/2939672.2939778), [arXiv](https://arxiv.org/abs/1602.04938) |
+| Ribeiro, Singh, Guestrin (2016). *Model-Agnostic Interpretability of Machine Learning* | Vì sao nên tách giải thích khỏi mô hình | [arXiv](https://arxiv.org/abs/1606.05386) |
+| Breiman (2001). *Random Forests*. Machine Learning 45(1), 5–32 | Nguồn gốc của permutation importance | [DOI](https://doi.org/10.1023/A:1010933404324) |
+| Fisher, Rudin, Dominici (2018). *All Models are Wrong, but Many are Useful* | Permutation importance bản model-agnostic | [arXiv](https://arxiv.org/abs/1801.01489) |
+| Friedman (2001). *Greedy function approximation: A gradient boosting machine*. Annals of Statistics 29(5), 1189–1232 | PDP | [DOI](https://doi.org/10.1214/aos/1013203451) |
+| Goldstein và cộng sự (2015). *Peeking Inside the Black Box*. JCGS 24(1), 44–65 | ICE | [DOI](https://doi.org/10.1080/10618600.2014.907095), [arXiv](https://arxiv.org/abs/1309.6392) |
+| Apley, Zhu (2020). *Visualizing the Effects of Predictor Variables in Black Box Supervised Learning Models*. JRSS B 82(4), 1059–1086 | ALE | [DOI](https://doi.org/10.1111/rssb.12377), [arXiv](https://arxiv.org/abs/1612.08468) |
+| Hooker, Mentch, Zhou (2019). *Unrestricted Permutation forces Extrapolation* | Phê bình việc xáo cột tương quan | [arXiv](https://arxiv.org/abs/1905.03151) |
+| Wachter, Mittelstadt, Russell (2017). *Counterfactual Explanations without Opening the Black Box* | Counterfactual | [arXiv](https://arxiv.org/abs/1711.00399) |
+| Ribeiro, Singh, Guestrin (2018). *Anchors: High-Precision Model-Agnostic Explanations*. AAAI | Anchors | [DOI](https://doi.org/10.1609/aaai.v32i1.11491) |
+| Rudin (2019). *Stop explaining black box machine learning models for high stakes decisions…* Nature Machine Intelligence 1(5), 206–215 | Ý kiến ngược lại, nên đọc | [DOI](https://doi.org/10.1038/s42256-019-0048-x), [arXiv](https://arxiv.org/abs/1811.10154) |
+| Finn, Abbeel, Levine (2017). *Model-Agnostic Meta-Learning* (MAML) | Nghĩa khác của "model-agnostic" | [arXiv](https://arxiv.org/abs/1703.03400) |
+
+## B7. LAVA và optimal transport (note 13)
+
+| Bài | Vì sao đọc | Liên kết |
+|---|---|---|
+| Just, Kang, Wang, Zeng, Ko, Jin, Jia (2023). *LAVA: Data Valuation without Pre-Specified Learning Algorithms*. ICLR | Bài gốc. **Đọc trước** | [arXiv](https://arxiv.org/abs/2305.00054), [mã nguồn](https://github.com/reds-lab/LAVA) |
+| Alvarez-Melis, Fusi (2020). *Geometric Dataset Distances via Optimal Transport*. NeurIPS | Nguồn của khoảng cách giữa hai nhãn | [arXiv](https://arxiv.org/abs/2002.02923) |
+| Cuturi (2013). *Sinkhorn Distances: Lightspeed Computation of Optimal Transportation Distances*. NeurIPS | Tính OT nhanh bằng phạt entropy | [arXiv](https://arxiv.org/abs/1306.0895) |
+| Peyré, Cuturi. *Computational Optimal Transport* | Sách miễn phí về OT, có đối ngẫu và Sinkhorn | [arXiv](https://arxiv.org/abs/1803.00567) |
+| POT: Python Optimal Transport | Thư viện dùng trong thí nghiệm | [Trang chủ](https://pythonot.github.io/) |
+
+## B8. Itemset và mẫu tuần tự (note 14)
+
+| Bài | Vì sao đọc | Liên kết |
+|---|---|---|
+| Agrawal, Imieliński, Swami (1993). *Mining association rules between sets of items in large databases*. SIGMOD, 207–216 | Đặt ra bài toán luật kết hợp | [DOI](https://doi.org/10.1145/170035.170072) |
+| Zaki (2000). *Scalable algorithms for association mining*. IEEE TKDE 12(3), 372–390 | Eclat | [DOI](https://doi.org/10.1109/69.846291) |
+| Han, Pei, Yin, Mao (2004). *Mining Frequent Patterns without Candidate Generation: A Frequent-Pattern Tree Approach*. DMKD 8(1), 53–87 | FP-Growth, bản đầy đủ | [DOI](https://doi.org/10.1023/B:DAMI.0000005258.31418.83) |
+| Pasquier và cộng sự (1999). *Discovering Frequent Closed Itemsets for Association Rules*. ICDT, 398–416 | Tập đóng | [DOI](https://doi.org/10.1007/3-540-49257-7_25) |
+| Fournier-Viger và cộng sự (2017). *A survey of itemset mining*. WIREs DMKD 7(4) | Tổng quan itemset. **Đọc trước** | [DOI](https://doi.org/10.1002/widm.1207) |
+| Agrawal, Srikant (1995). *Mining sequential patterns*. ICDE, 3–14 | Đặt ra bài toán mẫu tuần tự | [DOI](https://doi.org/10.1109/ICDE.1995.380415) |
+| Srikant, Agrawal (1996). *Mining sequential patterns: Generalizations and performance improvements*. EDBT, 1–17 | GSP, ràng buộc thời gian | [DOI](https://doi.org/10.1007/BFb0014140) |
+| Zaki (2001). *SPADE: An Efficient Algorithm for Mining Frequent Sequences*. Machine Learning 42(1–2), 31–60 | SPADE | [DOI](https://doi.org/10.1023/A:1007652502315) |
+| Ayres và cộng sự (2002). *Sequential PAttern mining using a bitmap representation*. KDD, 429–435 | SPAM | [DOI](https://doi.org/10.1145/775047.775109) |
+| Pei và cộng sự (2004). *Mining sequential patterns by pattern-growth: the PrefixSpan approach*. IEEE TKDE 16(11), 1424–1440 | PrefixSpan. **Đọc trước** | [DOI](https://doi.org/10.1109/TKDE.2004.77) |
+| Yan, Han, Afshar (2003). *CloSpan: Mining Closed Sequential Patterns in Large Datasets*. SDM, 166–177 | Chuỗi đóng | [DOI](https://doi.org/10.1137/1.9781611972733.15) |
+| Wang, Han (2004). *BIDE: efficient mining of frequent closed sequences*. ICDE, 79–90 | Chuỗi đóng, không giữ ứng viên | [DOI](https://doi.org/10.1109/ICDE.2004.1319986) |
+
+## B9. Phương pháp luận khai thác dữ liệu (note 15)
+
+Bắt đầu từ chương mở đầu của giáo trình Han (mục A), phần các vấn đề lớn của data mining.
+
+| Bài | Vì sao đọc | Liên kết |
+|---|---|---|
+| Yang, Wu (2006). *10 Challenging Problems in Data Mining Research*. IJITDM 5(4), 597–604 | Các vấn đề lớn, bản ngắn | [DOI](https://doi.org/10.1142/S0219622006002258) |
+| Ng, Lakshmanan, Han, Pang (1998). *Exploratory mining and pruning optimizations of constrained associations rules*. SIGMOD, 13–24 | Ràng buộc phản đơn điệu, súc tích | [DOI](https://doi.org/10.1145/276304.276307) |
+| Pei, Han, Lakshmanan (2001). *Mining frequent itemsets with convertible constraints*. ICDE, 433–442 | Ràng buộc chuyển đổi được | [DOI](https://doi.org/10.1109/ICDE.2001.914856) |
+| Webb (2007). *Discovering Significant Patterns*. Machine Learning 68(1), 1–33 | Tránh mẫu do ngẫu nhiên | [DOI](https://doi.org/10.1007/s10994-007-5006-x) |
+| Benjamini, Hochberg (1995). *Controlling the False Discovery Rate*. JRSS Series B 57(1), 289–300 | Hiệu chỉnh nhiều kiểm định | [DOI](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) |
+| Dietterich (1998). *Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms*. Neural Computation 10(7), 1895–1923 | So hai mô hình phân lớp | [DOI](https://doi.org/10.1162/089976698300017197) |
+| Demšar (2006). *Statistical Comparisons of Classifiers over Multiple Data Sets*. JMLR 7, 1–30 | So nhiều mô hình trên nhiều bộ dữ liệu. **Đọc trước** khi làm thí nghiệm | [JMLR](https://www.jmlr.org/papers/v7/demsar06a.html) |
+
 ## C. Công cụ và dữ liệu
 
 - scikit-learn: [tiền xử lý](https://scikit-learn.org/stable/modules/preprocessing.html), [các lỗi thường gặp](https://scikit-learn.org/stable/common_pitfalls.html) (có phần rò rỉ dữ liệu).
 - [UCI Machine Learning Repository](https://archive.ics.uci.edu/). Bộ [Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail) hợp để thử luật kết hợp.
+- [mlxtend](https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/fpgrowth/) (Apriori, FP-Growth) và [SPMF](https://www.philippe-fournier-viger.com/spmf/) (itemset, mẫu tuần tự).

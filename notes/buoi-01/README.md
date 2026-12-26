@@ -2,7 +2,7 @@
 
 > Ngày học: _chưa điền_. Buổi sau: buổi 2 (chưa tạo thư mục).
 
-**Trạng thái:** repo chưa có đề cương và slide. Note 1–7 là kiến thức nền theo giáo trình phổ biến, **không phải** nội dung đã xác nhận của buổi học. Khi có slide, đối chiếu rồi sửa lại.
+**Trạng thái:** repo chưa có đề cương và slide. Note 1–15 là kiến thức nền theo giáo trình phổ biến, **không phải** nội dung đã xác nhận của buổi học. Slide sẽ có sau buổi 1; các điểm chưa xác nhận nằm ở [note 0](00-ghi-chep-tren-lop.md), mục 0.5.
 
 ## Các note
 
@@ -16,8 +16,16 @@
 | 5 | [`05-cac-bai-toan-khai-thac.md`](05-cac-bai-toan-khai-thac.md) | **Data mining tasks**: phân lớp, hồi quy, luật kết hợp, phân cụm, ngoại lai; ví dụ tính và cách đánh giá | Có nội dung |
 | 6 | [`06-ocr-htr-htg.md`](06-ocr-htr-htg.md) | **OCR, HTR, HTG**: khái niệm, quy trình, CTC, các thế hệ mô hình, sinh chữ viết tay, CER/WER, tiếng Việt, paper KDD liên quan | Có nội dung |
 | 7 | [`07-phep-bien-doi-va-phan-phoi-chuan.md`](07-phep-bien-doi-va-phan-phoi-chuan.md) | **Phép biến đổi và phân phối chuẩn**: quy tắc 68–95–99,7, định lý giới hạn trung tâm, kiểm tra tính chuẩn, log, Box-Cox, Yeo-Johnson, quantile; so sánh trên dữ liệu thật; hình 2D/3D; liên hệ các bài toán Data Mining và repo `math-for-ml` | Có nội dung |
+| 8 | [`08-model-centric-ai.md`](08-model-centric-ai.md) | **Model-centric AI**: định nghĩa, so sánh với data-centric, các đòn bẩy cải thiện mô hình, thí nghiệm sửa mô hình và sửa nhãn, cách chọn hướng, paper KDD liên quan | Có nội dung |
+| 9 | [`09-data-centric-ai.md`](09-data-centric-ai.md) | **Data-centric AI**: ba nhóm việc, vòng lặp, đo chất lượng (kappa, PSI), confident learning, active learning, weak supervision, thí nghiệm sửa nhãn theo ngân sách, LLM, checklist đồ án, paper KDD | Có nội dung |
+| 10 | [`10-data-valuation.md`](10-data-valuation.md) | **Data valuation**: leave-one-out, Data Shapley có ví dụ tính tay, KNN-Shapley, influence function, so sánh các phương pháp, thí nghiệm bỏ mẫu và tìm nhãn sai, paper KDD | Có nội dung |
+| 11 | [`11-gia-tri-shapley.md`](11-gia-tri-shapley.md) | **Shapley và SHAP**: định nghĩa, hai ví dụ tính tay, bốn tính chất, SHAP cho đặc trưng, thí nghiệm trên dữ liệu diabetes, giới hạn và hiểu nhầm, paper KDD | Có nội dung |
+| 12 | [`12-model-agnostic.md`](12-model-agnostic.md) | **Model-agnostic**: giải thích mô hình hộp đen bằng permutation importance, PDP, ICE, ALE, mô hình thay thế, LIME, counterfactual; thí nghiệm trên ba mô hình; phân biệt với MAML; paper KDD | Có nội dung |
+| 13 | [`13-lava.md`](13-lava.md) | **LAVA**: định giá dữ liệu bằng optimal transport, không cần chọn mô hình; ví dụ tính tay; thí nghiệm so với KNN-Shapley trên nhãn sai và ảnh nhiễu; paper KDD | Có nội dung |
+| 14 | [`14-itemset-va-mau-tuan-tu.md`](14-itemset-va-mau-tuan-tu.md) | **Itemset và mẫu tuần tự**: Apriori, Eclat, FP-Growth, tập đóng và tối đại; GSP, SPADE, PrefixSpan; ví dụ tính tay, ràng buộc thời gian, ứng dụng; paper KDD | Có nội dung |
+| 15 | [`15-mining-methodology.md`](15-mining-methodology.md) | **Mining methodology**: sáu vấn đề theo Han, khai thác nhiều chiều và nghịch lý Simpson, đánh giá mẫu, khai thác có ràng buộc; thiết kế thí nghiệm và checklist cho đồ án; paper KDD | Có nội dung |
 
-Số liệu Online Retail trong note 3–5 tạo bằng [`code/online_retail.py`](code/online_retail.py).
+Số liệu Online Retail trong note 3–5 tạo bằng [`code/online_retail.py`](code/online_retail.py). Thí nghiệm của note 8–13 chạy bằng [`code/model_centric.py`](code/model_centric.py), [`code/data_centric.py`](code/data_centric.py), [`code/data_valuation.py`](code/data_valuation.py), [`code/shapley.py`](code/shapley.py), [`code/model_agnostic.py`](code/model_agnostic.py), [`code/lava.py`](code/lava.py).
 
 Quy trình khám phá tri thức, bản tra cứu và mẫu đồ án: [`docs/03-quy-trinh-kham-pha-tri-thuc.md`](../../docs/03-quy-trinh-kham-pha-tri-thuc.md).
 
@@ -36,6 +44,14 @@ Tài liệu tham khảo: [`docs/02-tai-lieu-tham-khao.md`](../../docs/02-tai-lie
 - [ ] Phân biệt MCAR, MAR, MNAR; tính được binning, IQR, χ².
 - [ ] Dùng được quy tắc 68–95–99,7 và z-score; giải thích vì sao z-score không làm dữ liệu thành chuẩn; chọn được phép biến đổi cho dữ liệu lệch.
 - [ ] Phân biệt OCR, HTR, HTG; tính được CER, WER và biết phải chuẩn hóa Unicode.
+- [ ] Phân biệt model-centric với data-centric; chọn được hướng cải thiện từ phân tích lỗi.
+- [ ] Tính được Cohen's kappa; giải thích được cách tìm nhãn sai bằng confident learning.
+- [ ] Tính tay được Shapley cho 2–3 nguồn dữ liệu; giải thích vì sao leave-one-out chưa đủ.
+- [ ] Đọc được một biểu đồ SHAP và nêu được vì sao nó không chứng minh nhân quả.
+- [ ] Chọn được phương pháp giải thích model-agnostic hợp với câu hỏi; biết khi nào PDP đánh lừa.
+- [ ] Giải thích được LAVA định giá mẫu bằng optimal transport ra sao, khi nào chọn LAVA thay cho Shapley.
+- [ ] Chạy tay được Apriori, FP-Growth và PrefixSpan; phân biệt tập đóng với tập tối đại, itemset với mẫu tuần tự.
+- [ ] Nêu được các vấn đề về phương pháp khai thác theo Han; phân biệt ràng buộc phản đơn điệu và đơn điệu; thiết kế được thí nghiệm công bằng cho đồ án.
 - [ ] Tính được information gain, precision, recall, F1 và chạy tay k-means.
 
 ## Việc cần làm
@@ -48,5 +64,6 @@ Tài liệu tham khảo: [`docs/02-tai-lieu-tham-khao.md`](../../docs/02-tai-lie
 - [ ] Ghi lại phân công và đóng góp của từng thành viên ngay từ đầu, để đưa vào báo cáo 4 trang.
 - [ ] Làm **demo thực nghiệm (bắt buộc)**; kiểm tra code và dữ liệu của paper chạy được trước khi chốt paper.
 - [ ] Chuẩn bị đồ án để thuyết trình **tuần 12–15**.
-- [ ] Đối chiếu note 1–7 với slide.
+- [ ] **Khi có slide (sau buổi 1):** đối chiếu note 1–15 theo bảng ở [note 0](00-ghi-chep-tren-lop.md), mục 0.5 E.
+- [ ] Tự kiểm tra các điểm kỹ thuật còn hở ([note 0](00-ghi-chep-tren-lop.md), mục 0.5 F).
 - [ ] Đọc Fayyad và cộng sự (1996) và chương 1 của một giáo trình.

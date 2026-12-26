@@ -42,6 +42,8 @@ Chỉ ghi điều giảng viên nói hoặc có trên slide. Phần tự bổ su
 
 ## 0.5. Các điểm chưa xác nhận
 
+Nhóm A–C: hỏi giảng viên. Nhóm D–E: đối chiếu khi có đề cương và slide. Nhóm F: tự kiểm tra.
+
 Xác nhận xong điểm nào thì tick, rồi sửa lại mục 0.1, 0.2 và [`docs/01-de-cuong.md`](../../docs/01-de-cuong.md).
 
 ### A. Người ghi đang tự hiểu, có thể sai
@@ -101,7 +103,46 @@ Xác nhận xong điểm nào thì tick, rồi sửa lại mục 0.1, 0.2 và [`
 
 - [ ] Ngày học buổi 1, tên giảng viên, số tín chỉ.
 - [ ] File đề cương, chuẩn đầu ra, nội dung từng buổi.
-- [ ] Slide và nội dung giảng buổi 1. Note 1–7 là kiến thức nền, chưa đối chiếu với bài giảng.
+- [ ] Slide và nội dung giảng buổi 1 (**sẽ có sau buổi 1**). Danh sách cần đối chiếu: mục E.
+
+### E. Nội dung note chưa đối chiếu với slide
+
+**Trạng thái:** slide sẽ có sau buổi 1. Tới lúc đó, coi toàn bộ note 1–15 là kiến thức nền, **không** phải nội dung giảng viên đã dạy.
+
+| Note | Cần kiểm tra trên slide | Có trong bài? | Khớp? |
+|---|---|---|---|
+| [1](01-tong-quan-khai-thac-du-lieu.md) | Lớp dùng "KDD" và "data mining" như một hay tách riêng? Danh sách bài toán có khớp không? | ? | ? |
+| [2](02-du-lieu-va-tien-xu-ly.md) | Cách phân loại thuộc tính, các chiều chất lượng dữ liệu | ? | ? |
+| [3](03-kham-pha-tri-thuc-kdd.md) | Lớp dạy 7 bước (Han), 9 bước (Fayyad) hay 5 giai đoạn? | ? | ? |
+| [4](04-ky-thuat-tien-xu-ly.md) | Quy ước tính: độ lệch chuẩn chia n hay n − 1, cách lấy tứ phân vị, cách chia bin | ? | ? |
+| [5](05-cac-bai-toan-khai-thac.md) | Danh sách và cách nhóm các bài toán; độ đo lớp yêu cầu | ? | ? |
+| [6](06-ocr-htr-htg.md) | OCR/HTR/HTG là nội dung môn học hay chỉ là ví dụ ứng dụng? | ? | ? |
+| [7](07-phep-bien-doi-va-phan-phoi-chuan.md) | Phép biến đổi nào có trong bài; có phải chứng minh không? | ? | ? |
+| [8](08-model-centric-ai.md) | Định nghĩa model-centric của lớp | ? | ? |
+| [9](09-data-centric-ai.md) | Định nghĩa data-centric của lớp; kỹ thuật nào được nhắc | ? | ? |
+| [10](10-data-valuation.md) | Lớp dùng Data Shapley, KNN-Shapley hay cách khác? | ? | ? |
+| [11](11-gia-tri-shapley.md) | Từ ghi trên lớp là "Sharply", đang hiểu là **Shapley**. Dùng cho mẫu dữ liệu hay cho đặc trưng (SHAP)? | ? | ? |
+| [12](12-model-agnostic.md) | Đang hiểu là **giải thích mô hình** không phụ thuộc loại mô hình. Cũng có thể là "định giá dữ liệu không phụ thuộc mô hình" (như LAVA) hoặc MAML | ? | ? |
+| [13](13-lava.md) | Đang hiểu là bài LAVA về định giá dữ liệu (ICLR 2023), không phải LAVA khác | ? | ? |
+| [14](14-itemset-va-mau-tuan-tu.md) | Thuật toán nào phải chạy tay; `minsup` tính theo ≥ hay > | ? | ? |
+| [15](15-mining-methodology.md) | Đang hiểu là nhóm vấn đề "Mining methodology" trong giáo trình Han. Tên và số lượng các vấn đề chưa so với sách | ? | ? |
+
+**Khi có slide, làm theo thứ tự:**
+
+1. Điền cột "Có trong bài?" (có / không / chỉ nhắc tên) và "Khớp?" (khớp / khác / thiếu).
+2. Chỗ **khác**: ghi theo slide, giữ cách của note làm chú thích kèm nguồn.
+3. Slide có mà note **thiếu**: ghi vào mục 0.3 rồi bổ sung note.
+4. Note có mà slide **không** có: giữ lại, ghi rõ "đọc thêm".
+5. Note nào xong thì đổi dòng "chưa đối chiếu với slide" ở đầu note thành "đã đối chiếu" kèm ngày.
+
+### F. Điểm kỹ thuật chưa kiểm chứng đủ
+
+- [ ] **Paper KDD** trong các note được chọn theo **tiêu đề**, chưa đọc toàn văn. Phải đọc trước khi trích dẫn hoặc chọn làm đồ án. Paper có mã và dữ liệu công khai hay không cũng chưa kiểm tra.
+- [ ] **Note 13 (LAVA):** kết quả nhãn sai (LAVA 79%, KNN-Shapley 96%) **ngược** với kết luận của bài báo. Bản viết lại dùng pixel trên bộ nhỏ, chưa chạy mã của tác giả hay đặc trưng từ mạng sâu. Tốc độ cũng chưa kiểm chứng.
+- [ ] **Note 8–13:** thí nghiệm chạy trên bộ dữ liệu nhỏ, lỗi (nếu có) do ta tạo ra. Chưa thử trên dữ liệu thật có lỗi tự nhiên.
+- [ ] **Note 14:** chỉ có ví dụ tính tay, chưa chạy trên dữ liệu thật.
+- [ ] **Note 15, phần A:** viết theo hiểu biết về giáo trình Han, chưa mở sách để so từng mục.
+- [ ] **Liên kết tài liệu:** một số trang DOI của nhà xuất bản chặn kiểm tra tự động (lỗi 403 hoặc 503), nên chưa xác nhận mở được. Bấm thử khi cần dùng.
 
 ## 0.6. Khác biệt so với đề cương
 
