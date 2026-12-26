@@ -174,6 +174,7 @@ Mỗi tình huống là bài toán gì?
 
 ## Liên kết trong repo
 
+- Phân lớp và hồi quy chi tiết, có thí nghiệm: [note 18](18-classification-regression.md)
 - Khung chức năng, đặc trưng hóa, phân biệt, tương quan: [note 17](17-data-mining-functionalities.md)
 - Quy trình đầy đủ của ví dụ Online Retail: [note 3](03-kham-pha-tri-thuc-kdd.md), mục 3.6
 - Vì sao phải log trước khi phân cụm: [note 4](04-ky-thuat-tien-xu-ly.md), mục 4.7

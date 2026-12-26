@@ -50,7 +50,7 @@ Chỉ ghi điều giảng viên nói hoặc có trên slide. Phần tự bổ su
 | B | Yêu cầu nào thuộc phần nào | Hỏi giảng viên | Sớm nhất |
 | C | Chi tiết điểm, nhóm, paper, demo, báo cáo | Hỏi giảng viên, đề cương | Trước khi chốt nhóm và đề tài |
 | D | Thông tin còn thiếu trong repo | Đề cương, slide | Khi có tài liệu |
-| E | Từ khóa và nội dung note 1–17 | Slide buổi 1 | Khi có slide |
+| E | Từ khóa và nội dung note 1–20 | Slide buổi 1 | Khi có slide |
 | F | Điểm kỹ thuật | Tự kiểm tra | Trước khi trích dẫn hoặc làm demo |
 
 **Năm điểm nên kiểm tra trước:**
@@ -126,11 +126,11 @@ Xác nhận xong điểm nào thì tick, rồi sửa lại mục 0.1, 0.2 và [`
 
 ### E. Nội dung note chưa đối chiếu với slide
 
-**Trạng thái:** slide sẽ có sau buổi 1. Tới lúc đó, coi toàn bộ note 1–17 là kiến thức nền, **không** phải nội dung giảng viên đã dạy.
+**Trạng thái:** slide sẽ có sau buổi 1. Tới lúc đó, coi toàn bộ note 1–20 là kiến thức nền, **không** phải nội dung giảng viên đã dạy.
 
 #### E1. Từ khóa được hiểu thế nào?
 
-Note 8–17 được viết từ các từ khóa ngắn, chưa rõ là nội dung giảng viên dạy hay chủ đề tự tìm hiểu thêm.
+Note 8–20 được viết từ các từ khóa ngắn, chưa rõ là nội dung giảng viên dạy hay chủ đề tự tìm hiểu thêm.
 
 | Từ khóa ghi lại | Đang hiểu là | Khả năng khác | Note | Đúng? |
 |---|---|---|---|---|
@@ -144,6 +144,9 @@ Note 8–17 được viết từ các từ khóa ngắn, chưa rõ là nội dun
 | "mining methodoloy" | Nhóm vấn đề phương pháp trong giáo trình Han | Quy trình (KDD, CRISP-DM); phương pháp nghiên cứu | 15 | ? |
 | graph mining | Khai thác đồ thị nói chung | Chỉ đồ thị con phổ biến | 16 | ? |
 | data mining functionalities | Các loại mẫu khai thác được, theo Han | Trùng với "data mining tasks" ở note 5 | 17 | ? |
+| classification và regression | Phân lớp và hồi quy, mức nhập môn | | 18 | ? |
+| xác suất có và không có điều kiện | P(A) và P(A khi biết B), gắn với Data Mining | Chỉ phần nền cho Naive Bayes hoặc luật kết hợp | 19 | ? |
+| AI model dưới góc nhìn toán học (hàm số) | Mô hình là hàm có tham số, học là tìm cực tiểu | Chỉ phần hàm mất mát, hoặc phân loại mô hình theo dạng hàm | 20 | ? |
 
 #### E2. Đối chiếu từng note
 
@@ -166,6 +169,9 @@ Note 8–17 được viết từ các từ khóa ngắn, chưa rõ là nội dun
 | [15](15-mining-methodology.md) | Đang hiểu là nhóm vấn đề "Mining methodology" trong giáo trình Han. Tên và số lượng các vấn đề chưa so với sách | ? | ? |
 | [16](16-graph-mining.md) | Lớp dạy phần nào: PageRank, cộng đồng, đồ thị con phổ biến hay GNN? Có phải chạy tay không? | ? | ? |
 | [17](17-data-mining-functionalities.md) | Lớp liệt kê mấy chức năng, gộp thế nào? Có dạy AOI, t-weight/d-weight, Kulczynski không? | ? | ? |
+| [18](18-classification-regression.md) | Thuật toán nào phải chạy tay? Dùng entropy hay Gini, có làm trơn Laplace không? Hồi quy dạy tới Ridge/Lasso chưa? | ? | ? |
+| [19](19-xac-suat-dieu-kien.md) | Lớp dùng xác suất có điều kiện cho phần nào: confidence, Naive Bayes hay suy luận Bayes? Có dạy độc lập có điều kiện không? | ? | ? |
+| [20](20-mo-hinh-la-ham-so.md) | Lớp đi sâu tới đâu: chỉ ý tưởng f(x), hay cả đạo hàm và lan truyền ngược? Ký hiệu tham số là θ hay w? | ? | ? |
 
 **Khi có slide, làm theo thứ tự:**
 
@@ -182,7 +188,7 @@ Note 8–17 được viết từ các từ khóa ngắn, chưa rõ là nội dun
 - [ ] **Paper KDD** trong các note được chọn theo **tiêu đề**, chưa đọc toàn văn. Paper có mã và dữ liệu công khai hay không cũng chưa kiểm tra.
 - [ ] **Cột "Chức năng" ở note 17, mục 17.10** là suy đoán từ tiêu đề paper.
 - [ ] **Giáo trình Han:** note 15 (phần A) và note 17 viết theo hiểu biết, chưa mở sách. Số lượng, tên và cách gộp các mục có thể khác.
-- [ ] **Bài gốc của thuật toán:** ở note 14–17, thông tin thư mục (tên, năm, trang) của phần lớn bài đã kiểm qua DOI, nhưng phần mô tả thuật toán chưa đối chiếu với toàn văn. Hội nghị của các bài chỉ có link arXiv cũng chưa kiểm.
+- [ ] **Bài gốc của thuật toán:** ở note 14–20, thông tin thư mục (tên, năm, trang) của phần lớn bài đã kiểm qua DOI, nhưng phần mô tả thuật toán chưa đối chiếu với toàn văn. Hội nghị của các bài chỉ có link arXiv cũng chưa kiểm.
 - [ ] **Liên kết:** một số trang DOI của nhà xuất bản chặn kiểm tra tự động (lỗi 403 hoặc 503), nên chưa xác nhận mở được.
 
 **Thí nghiệm**
@@ -191,11 +197,12 @@ Note 8–17 được viết từ các từ khóa ngắn, chưa rõ là nội dun
 - [ ] **Note 13 (LAVA):** kết quả nhãn sai (LAVA 79%, KNN-Shapley 96%) **ngược** với kết luận của bài báo. Bản viết lại dùng pixel, chưa chạy mã của tác giả hay đặc trưng từ mạng sâu. Tốc độ cũng chưa kiểm chứng.
 - [ ] **Note 13:** hai lời giải thích còn là phỏng đoán: vì sao KNN-Shapley khó thấy ảnh nhiễu, và vì sao bỏ 50% lại thua bỏ ngẫu nhiên.
 - [ ] **Note 16:** chỉ chạy trên mạng 34 đỉnh, chưa thử GNN; bốn cách dự đoán liên kết đứng đầu chưa phân biệt được.
+- [ ] **Note 18:** hai bộ dữ liệu nhỏ, sạch; mô hình để gần mặc định, chưa chỉnh tham số kỹ và chưa thử boosting. Dữ liệu 10 khách vay là tự đặt.
 
 **Chưa có thí nghiệm**
 
 - [ ] **Note 14:** chỉ có ví dụ tính tay. Có thể chạy trên Online Retail (cần tải dữ liệu).
-- [ ] **Note 15 và 17:** số liệu ví dụ (email A/B, khách rời bỏ, sữa và cà phê) là tự đặt để minh họa, **không** trích dẫn như số liệu thật.
+- [ ] **Note 15, 17 và 19:** số liệu ví dụ (email A/B, khách rời bỏ, sữa và cà phê, ưu đãi, cảnh báo gian lận) là tự đặt để minh họa, **không** trích dẫn như số liệu thật.
 
 ## 0.6. Khác biệt so với đề cương
 

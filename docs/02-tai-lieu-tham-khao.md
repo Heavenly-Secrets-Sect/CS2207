@@ -217,6 +217,38 @@ Bắt đầu từ chương mở đầu của giáo trình Han (mục A), phần 
 | Wu, Chen, Han (2010). *Re-examination of interestingness measures in pattern mining: a unified framework*. DMKD 21(3), 371–397 | Thước đo không phụ thuộc null-transaction, IR | [DOI](https://doi.org/10.1007/s10618-009-0161-2) |
 | Gama và cộng sự (2014). *A survey on concept drift adaptation*. ACM Computing Surveys 46(4), 1–37 | Concept drift | [DOI](https://doi.org/10.1145/2523813) |
 
+## B12. Phân lớp và hồi quy (note 18)
+
+| Bài | Vì sao đọc | Liên kết |
+|---|---|---|
+| Quinlan (1986). *Induction of decision trees*. Machine Learning 1(1), 81–106 | ID3 | [DOI](https://doi.org/10.1007/BF00116251) |
+| Domingos, Pazzani (1997). *On the Optimality of the Simple Bayesian Classifier under Zero-One Loss*. Machine Learning 29(2–3), 103–130 | Vì sao Naive Bayes vẫn tốt khi giả định sai | [DOI](https://doi.org/10.1023/A:1007413511361) |
+| Cover, Hart (1967). *Nearest neighbor pattern classification*. IEEE Trans. Information Theory 13(1), 21–27 | k-NN | [DOI](https://doi.org/10.1109/TIT.1967.1053964) |
+| Cortes, Vapnik (1995). *Support-vector networks*. Machine Learning 20(3), 273–297 | SVM | [DOI](https://doi.org/10.1007/BF00994018) |
+| Breiman (2001). *Random Forests*. Machine Learning 45(1), 5–32 | Random forest | [DOI](https://doi.org/10.1023/A:1010933404324) |
+| Chen, Guestrin (2016). *XGBoost*. KDD, 785–794 | Boosting, bài của KDD | [DOI](https://doi.org/10.1145/2939672.2939785) |
+| Hoerl, Kennard (1970). *Ridge Regression: Biased Estimation for Nonorthogonal Problems*. Technometrics 12(1), 55–67 | Ridge | [DOI](https://doi.org/10.1080/00401706.1970.10488634) |
+| Tibshirani (1996). *Regression Shrinkage and Selection Via the Lasso*. JRSS Series B 58(1), 267–288 | Lasso | [DOI](https://doi.org/10.1111/j.2517-6161.1996.tb02080.x) |
+| Fawcett (2006). *An introduction to ROC analysis*. Pattern Recognition Letters 27(8), 861–874 | ROC và chọn ngưỡng. **Đọc trước** | [DOI](https://doi.org/10.1016/j.patrec.2005.10.010) |
+
+## B13. Xác suất có điều kiện (note 19)
+
+| Bài | Vì sao đọc | Liên kết |
+|---|---|---|
+| Seeing Theory (Đại học Brown), phần Compound Probability | Hình minh họa tương tác. **Xem trước** | [Trang web](https://seeing-theory.brown.edu/compound-probability/index.html) |
+| Gigerenzer, Hoffrage (1995). *How to improve Bayesian reasoning without instruction: Frequency formats*. Psychological Review 102(4), 684–704 | Vì sao nên đổi phần trăm thành số ca | [DOI](https://doi.org/10.1037/0033-295X.102.4.684) |
+
+## B14. Mô hình AI là hàm số (note 20)
+
+| Bài | Vì sao đọc | Liên kết |
+|---|---|---|
+| Deisenroth, Faisal, Ong. *Mathematics for Machine Learning* | Sách miễn phí, nối toán với mô hình. **Đọc trước** | [Trang sách](https://mml-book.github.io/) |
+| TensorFlow Playground | Xem mạng nhỏ uốn ranh giới trực tiếp | [Trang web](https://playground.tensorflow.org/) |
+| LeCun, Bengio, Hinton (2015). *Deep learning*. Nature 521, 436–444 | Tổng quan mạng sâu | [DOI](https://doi.org/10.1038/nature14539) |
+| Cybenko (1989). *Approximation by superpositions of a sigmoidal function*. Mathematics of Control, Signals, and Systems 2(4), 303–314 | Định lý xấp xỉ phổ quát | [DOI](https://doi.org/10.1007/BF02551274) |
+| Hornik, Stinchcombe, White (1989). *Multilayer feedforward networks are universal approximators*. Neural Networks 2(5), 359–366 | Mở rộng định lý trên | [DOI](https://doi.org/10.1016/0893-6080%2889%2990020-8) |
+| Montúfar và cộng sự (2014). *On the Number of Linear Regions of Deep Neural Networks* | Mạng ReLU gấp khúc thành bao nhiêu đoạn | [arXiv](https://arxiv.org/abs/1402.1869) |
+
 ## C. Công cụ và dữ liệu
 
 - scikit-learn: [tiền xử lý](https://scikit-learn.org/stable/modules/preprocessing.html), [các lỗi thường gặp](https://scikit-learn.org/stable/common_pitfalls.html) (có phần rò rỉ dữ liệu).

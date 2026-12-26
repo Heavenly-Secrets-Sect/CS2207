@@ -2,7 +2,7 @@
 
 > Ngày học: _chưa điền_. Buổi sau: buổi 2 (chưa tạo thư mục).
 
-**Trạng thái:** repo chưa có đề cương và slide. Note 1–17 là kiến thức nền theo giáo trình phổ biến, **không phải** nội dung đã xác nhận của buổi học. Slide sẽ có sau buổi 1; các điểm chưa xác nhận nằm ở [note 0](00-ghi-chep-tren-lop.md), mục 0.5.
+**Trạng thái:** repo chưa có đề cương và slide. Note 1–20 là kiến thức nền theo giáo trình phổ biến, **không phải** nội dung đã xác nhận của buổi học. Slide sẽ có sau buổi 1; các điểm chưa xác nhận nằm ở [note 0](00-ghi-chep-tren-lop.md), mục 0.5.
 
 ## Các note
 
@@ -26,8 +26,11 @@
 | 15 | [`15-mining-methodology.md`](15-mining-methodology.md) | **Mining methodology**: sáu vấn đề theo Han, khai thác nhiều chiều và nghịch lý Simpson, đánh giá mẫu, khai thác có ràng buộc; thiết kế thí nghiệm và checklist cho đồ án; paper KDD | Có nội dung |
 | 16 | [`16-graph-mining.md`](16-graph-mining.md) | **Graph mining**: độ trung tâm, PageRank, phát hiện cộng đồng, dự đoán liên kết, đồ thị con phổ biến, GNN; ví dụ tính tay; thí nghiệm trên karate club; paper KDD | Có nội dung |
 | 17 | [`17-data-mining-functionalities.md`](17-data-mining-functionalities.md) | **Data mining functionalities**: bảy chức năng, đặc trưng hóa và phân biệt (AOI, t-weight, d-weight), tương quan (Kulczynski, IR), tiến hóa và concept drift; ví dụ tính tay; paper KDD | Có nội dung |
+| 18 | [`18-classification-regression.md`](18-classification-regression.md) | **Classification và regression**: cây, Naive Bayes, k-NN, logistic, SVM, ensemble; hồi quy tuyến tính, Ridge, Lasso, phần dư; chọn ngưỡng, quá khớp; ví dụ tính tay; thí nghiệm trên hai bộ dữ liệu; paper KDD | Có nội dung |
+| 19 | [`19-xac-suat-dieu-kien.md`](19-xac-suat-dieu-kien.md) | **Xác suất không điều kiện và có điều kiện**: biên, đồng thời, có điều kiện, Bayes, tỷ lệ nền, độc lập có điều kiện; liên hệ với confidence, lift, phân lớp, precision; ví dụ tính tay | Có nội dung |
+| 20 | [`20-mo-hinh-la-ham-so.md`](20-mo-hinh-la-ham-so.md) | **Mô hình AI dưới góc nhìn hàm số**: họ hàm, tham số, hàm hợp, XOR, xấp xỉ phổ quát, softmax, hàm mất mát và hạ gradient, tính chất của hàm; hình 2D/3D; ví dụ tính tay; paper KDD | Có nội dung |
 
-Số liệu Online Retail trong note 3–5 tạo bằng [`code/online_retail.py`](code/online_retail.py). Thí nghiệm của note 8–13 và 16 chạy bằng [`code/model_centric.py`](code/model_centric.py), [`code/data_centric.py`](code/data_centric.py), [`code/data_valuation.py`](code/data_valuation.py), [`code/shapley.py`](code/shapley.py), [`code/model_agnostic.py`](code/model_agnostic.py), [`code/lava.py`](code/lava.py), [`code/graph_mining.py`](code/graph_mining.py).
+Số liệu Online Retail trong note 3–5 tạo bằng [`code/online_retail.py`](code/online_retail.py). Thí nghiệm của note 8–13, 16, 18 và hình của note 19, 20 chạy bằng [`code/model_centric.py`](code/model_centric.py), [`code/data_centric.py`](code/data_centric.py), [`code/data_valuation.py`](code/data_valuation.py), [`code/shapley.py`](code/shapley.py), [`code/model_agnostic.py`](code/model_agnostic.py), [`code/lava.py`](code/lava.py), [`code/graph_mining.py`](code/graph_mining.py), [`code/classification_regression.py`](code/classification_regression.py), [`code/xac_suat_dieu_kien.py`](code/xac_suat_dieu_kien.py), [`code/mo_hinh_la_ham_so.py`](code/mo_hinh_la_ham_so.py).
 
 Quy trình khám phá tri thức, bản tra cứu và mẫu đồ án: [`docs/03-quy-trinh-kham-pha-tri-thuc.md`](../../docs/03-quy-trinh-kham-pha-tri-thuc.md).
 
@@ -56,6 +59,9 @@ Tài liệu tham khảo: [`docs/02-tai-lieu-tham-khao.md`](../../docs/02-tai-lie
 - [ ] Nêu được các vấn đề về phương pháp khai thác theo Han; phân biệt ràng buộc phản đơn điệu và đơn điệu; thiết kế được thí nghiệm công bằng cho đồ án.
 - [ ] Tính tay được PageRank, modularity và điểm dự đoán liên kết trên đồ thị nhỏ; giải thích được vì sao support khó định nghĩa trên một đồ thị lớn.
 - [ ] Kể được các chức năng khai thác dữ liệu; tính được t-weight, d-weight; giải thích được khi nào lift đánh lừa.
+- [ ] Chạy tay được một bước cây quyết định, Naive Bayes và hồi quy tuyến tính; chọn được ngưỡng và độ đo; nhận ra quá khớp.
+- [ ] Phân biệt xác suất biên, đồng thời và có điều kiện; tính được Bayes từ bảng số ca; giải thích được vì sao phải so với tỷ lệ nền.
+- [ ] Mô tả được một mô hình bất kỳ như hàm số: đầu vào, đầu ra, tham số, họ hàm, hàm mất mát; chạy tay được vài bước hạ gradient.
 - [ ] Tính được information gain, precision, recall, F1 và chạy tay k-means.
 
 ## Việc cần làm
@@ -68,6 +74,6 @@ Tài liệu tham khảo: [`docs/02-tai-lieu-tham-khao.md`](../../docs/02-tai-lie
 - [ ] Ghi lại phân công và đóng góp của từng thành viên ngay từ đầu, để đưa vào báo cáo 4 trang.
 - [ ] Làm **demo thực nghiệm (bắt buộc)**; kiểm tra code và dữ liệu của paper chạy được trước khi chốt paper.
 - [ ] Chuẩn bị đồ án để thuyết trình **tuần 12–15**.
-- [ ] **Khi có slide (sau buổi 1):** đối chiếu note 1–17 theo bảng ở [note 0](00-ghi-chep-tren-lop.md), mục 0.5 E.
+- [ ] **Khi có slide (sau buổi 1):** đối chiếu note 1–20 theo bảng ở [note 0](00-ghi-chep-tren-lop.md), mục 0.5 E.
 - [ ] Tự kiểm tra các điểm kỹ thuật còn hở ([note 0](00-ghi-chep-tren-lop.md), mục 0.5 F).
 - [ ] Đọc Fayyad và cộng sự (1996) và chương 1 của một giáo trình.
