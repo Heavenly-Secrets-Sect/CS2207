@@ -1,6 +1,6 @@
 # Chọn bài báo KDD để tái lập
 
-Cập nhật ngày 26/12/2026. **Đề xuất: DotHash (KDD 2023), dự phòng: EntropyStop (KDD 2024).** Đã chạy thử được một phần Bảng 3 của DotHash trên Kaggle (mục 8). Chưa chốt: còn chờ ý kiến giảng viên.
+Cập nhật ngày 26/12/2026. **Đề xuất: DotHash (KDD 2023), dự phòng: EntropyStop (KDD 2024).** Đã tái lập Hình 4 và 2/3 dataset của Bảng 3 của DotHash trên Kaggle (mục 8). Chưa chốt: còn chờ ý kiến giảng viên.
 
 ## 1. Yêu cầu
 
@@ -124,16 +124,18 @@ Mức cao, trung bình, thấp là đánh giá chủ quan.
 
 **Rủi ro:**
 
-- Link tải Facebook và Wikipedia mà PyG dùng không truy cập được ngày 26/12/2026; cần nguồn khác.
-- `requirements.txt` ghim `torch==1.12`. Phần khử trùng văn bản chạy được với torch 2.11 có sẵn trên Kaggle; phần dự đoán liên kết chưa thử.
+- Link tải Facebook và Wikipedia mà PyG dùng không truy cập được ngày 26/12/2026. Đã thay bằng dữ liệu trong [repo MUSAE](https://github.com/benedekrozemberczki/MUSAE), số nút và số cạnh khớp Bảng 2.
+- `requirements.txt` ghim `torch==1.12`. Phần khử trùng văn bản chạy được với torch 2.11 có sẵn trên Kaggle; phần dự đoán liên kết cần sửa kiểu dữ liệu ở 4 phương pháp chính xác (mục 8.2).
 - Script bắt mọi lỗi và chỉ in ra, nên một lần chạy hỏng vẫn kết thúc bình thường. Phải kiểm tra file kết quả.
 - Bài thiên về thuật toán, không huấn luyện mô hình.
 
 **Phản biện EntropyStop:** AUC trung bình tăng ít (0,741 lên 0,768), và đã có [repo tái lập công khai](https://github.com/Zadkiel-qvux/CS313-EntropyStop-Reproduction), cần hỏi về việc trùng đề tài.
 
-## 8. Kết quả chạy thử DotHash trên Kaggle
+## 8. Kết quả tái lập DotHash trên Kaggle
 
-Chạy ngày 26/12/2026, phần khử trùng văn bản, code của tác giả tại commit `f276340`. Môi trường: CPU 4 nhân, Python 3.13, torch 2.11, torch-hd 5.1.2. Số chiều như bài: 128, 500, 10.000. Mỗi ô là trung bình ± độ lệch chuẩn của Hits@25 trên 5 seed (1–5); không lần chạy nào lỗi.
+### 8.1. Khử trùng văn bản (Bảng 3)
+
+Code của tác giả tại commit `f276340`. Môi trường: CPU 4 nhân, Python 3.13, torch 2.11, torch-hd 5.1.2. Số chiều như bài: 128, 500, 10.000. Mỗi ô là trung bình ± độ lệch chuẩn của Hits@25 trên 5 seed (1–5); không lần chạy nào lỗi.
 
 | Phương pháp | restaurant, bài | restaurant, chạy lại | cddb, bài | cddb, chạy lại |
 |---|---|---|---|---|
@@ -151,24 +153,67 @@ Chạy ngày 26/12/2026, phần khử trùng văn bản, code của tác giả t
 - Chỉ sửa kích thước tập (điểm lệch 3) làm SimHash kém đi, nên lỗi này không phải nguyên nhân khiến SimHash yếu.
 - Dùng IDF có log đúng công thức trong bài thì DotHash trên `cddb` giảm nhẹ (0,9169 xuống 0,9035), vẫn cao hơn MinHash.
 
-**Thời gian chưa khớp với bài:** trung bình mỗi truy vấn trên CPU Kaggle, tính cả bước ghép tensor như code gốc đo:
+**Thời gian phụ thuộc mạnh vào thiết bị.** Trung bình mỗi truy vấn, tính cả bước ghép tensor như code gốc đo:
 
-| Dataset | MinHash, bài | MinHash, chạy lại | DotHash, bài | DotHash, chạy lại |
+| Dataset | MinHash, bài | MinHash, CPU | DotHash, bài | DotHash, CPU | DotHash, GPU T4 |
+|---|---|---|---|---|---|
+| restaurant | 0,0014 s | 0,0007 s | 0,0006 s | 0,0481 s | chưa đo |
+| cddb | 0,0094 s | 0,0093 s | 0,0066 s | 0,5014 s | 0,0081 s |
+
+Bài không ghi Bảng 3 đo trên CPU hay GPU. DotHash trên GPU gần với số của bài, còn trên CPU chậm hơn MinHash hàng chục lần. Cần đo MinHash và SimHash trên GPU trước khi kết luận.
+
+### 8.2. Dự đoán liên kết (Hình 4)
+
+Chạy `link_prediction.py` của tác giả trên CPU Kaggle: 6 đồ thị, 4 phương pháp chính xác, 6 phương pháp sketch, số chiều 8–4096, seed 1–5. Tổng cộng 378 cấu hình, 1.874 lần chạy, không lần nào lỗi. Bài không có bảng số cho Hình 4, nên giá trị của bài được đọc từ tọa độ các điểm trong hình vector của file PDF.
+
+**Đã sửa so với code gốc:** nguồn tải Facebook, Wikipedia; đổi tensor sang numpy khi gọi SciPy (bản mới không nhận tensor). Không sửa phép tính.
+
+**Thiếu:** Proteins ở 4096 chiều (6 cấu hình) vì hết RAM; Kaggle có khoảng 30 GB, bài dùng máy 93 GB. Các phương pháp chính xác trên Proteins chỉ chạy 1 lần vì không có yếu tố ngẫu nhiên.
+
+Hits@K ở số chiều cao nhất chạy được. AA là Adamic-Adar; ô ghi "bài / chạy lại":
+
+| Đồ thị | K | Chiều | AA chính xác | DotHash AA | MinHash | SimHash | Lệch trung bình mọi cấu hình |
+|---|---|---|---|---|---|---|---|
+| Drugs | 20 | 4096 | 0,186 / 0,186 | 0,191 / 0,197 | 0,000 / 0,000 | 0,001 / 0,001 | 0,003 |
+| Proteins | 100 | 2048 | 0,325 / 0,325 | 0,298 / 0,306 | 0,212 / 0,212 | 0,000 / 0,000 | 0,001 |
+| Epinions | 100 | 4096 | 0,712 / 0,712 | 0,670 / 0,664 | 0,481 / 0,481 | 0,055 / 0,055 | 0,004 |
+| Slashdot | 100 | 4096 | 0,826 / 0,826 | 0,664 / 0,658 | 0,250 / 0,250 | 0,045 / 0,045 | 0,004 |
+| Facebook | 20 | 4096 | 0,682 / 0,682 | 0,664 / 0,678 | 0,514 / 0,512 | 0,001 / 0,001 | 0,009 |
+| Wikipedia | 50 | 4096 | 0,141 / 0,141 | 0,142 / 0,142 | 0,000 / 0,000 | 0,129 / 0,119 | 0,010 |
+
+**Nhận xét:**
+
+- Hình 4 tái lập được: lệch trung bình 0,005. Lệch lớn nhất là 0,135, ở DotHash AA 128 chiều trên Wikipedia, nơi hình của bài cũng có dải sai số rộng.
+- Kết luận chính đúng trên cả 6 đồ thị: với đủ số chiều, DotHash AA cao hơn MinHash và SimHash.
+- "Đủ số chiều" là điều kiện quan trọng. DotHash AA chỉ vượt MinHash từ 256 chiều trên Slashdot và từ 512 chiều trên Facebook, Proteins; dưới mức đó MinHash tốt hơn. Trên ba đồ thị còn lại DotHash AA cao hơn ở mọi mức.
+- Lợi thế đến từ độ đo, không phải từ sketch: DotHash Jaccard không vượt rõ MinHash trên đồ thị nào.
+
+**Thời gian trên CPU** (tạo sketch và tính điểm cho toàn bộ tập test):
+
+| Đồ thị | AA chính xác | DotHash AA | MinHash | Chiều |
 |---|---|---|---|---|
-| restaurant | 0,0014 s | 0,0007 s | 0,0006 s | 0,0481 s |
-| cddb | 0,0094 s | 0,0093 s | 0,0066 s | 0,5014 s |
+| Drugs | 4,6 s | 34,4 s | 70,6 s | 4096 |
+| Proteins | 34,6 s | 333,1 s | 654,5 s | 2048 |
+| Epinions | 0,2 s | 17,7 s | 26,9 s | 4096 |
+| Slashdot | 0,4 s | 22,9 s | 36,3 s | 4096 |
+| Facebook | 0,1 s | 7,0 s | 11,6 s | 4096 |
+| Wikipedia | 0,2 s | 5,6 s | 9,3 s | 4096 |
 
-Bài báo cáo DotHash nhanh hơn MinHash, còn ở đây chậm hơn hàng chục lần. Bảng 3 không ghi đo trên CPU hay GPU, nên cần đo lại trên GPU trước khi kết luận.
+- Cùng số chiều, DotHash nhanh hơn MinHash (khoảng 0,57 lần thời gian ở 2048 chiều, trung bình 6 đồ thị). Điều này ủng hộ bài.
+- Nhưng tính **chính xác** bằng ma trận thưa còn nhanh hơn DotHash ở số chiều cao trên cả 6 đồ thị, và không có sai số. Hình 5 của bài không có thời gian của cách chính xác. Đây là câu hỏi tốt cho report: khi nào thật sự cần sketch? Chưa kiểm tra trên GPU.
+
+**Điểm không nhất quán ở Bảng 2 của bài:** số cạnh của Proteins (42.463.862) bằng 2 lần số cạnh tập train, còn của Drugs (1.334.889) là tổng train, validation và test, không nhân đôi.
 
 ## 9. Mức độ kiểm chứng
 
-- Đã làm: kiểm DOI, đọc cây thư mục và script, đọc bài ở mức lượt 1 trở lên; chạy lại 2/3 dataset của Bảng 3 cho DotHash.
-- Chưa làm: dataset CORE, phần dự đoán liên kết (Hình 4, 5), đo thời gian trên GPU. Các bài còn lại trong danh sách chưa chạy code; "code đầy đủ" ở đó chỉ nghĩa là có đủ file.
+- Đã làm: kiểm DOI, đọc cây thư mục và script, đọc bài ở mức lượt 1 trở lên; chạy lại 2/3 dataset của Bảng 3 và gần trọn Hình 4 của DotHash.
+- Chưa làm: dataset CORE, thời gian trên GPU (Bảng 3, Hình 5), Proteins ở 4096 chiều. Giá trị Hình 4 của bài là số đọc từ hình. Các bài còn lại trong danh sách chưa chạy code; "code đầy đủ" ở đó chỉ nghĩa là có đủ file.
 
 ## 10. Việc cần làm
 
 - [ ] Đọc lượt 1 cho DotHash và EntropyStop.
 - [ ] Hỏi giảng viên: bài thuật toán có được chấp nhận không, có được trùng đề tài không.
 - [x] Chạy thử DotHash trên `restaurant` và `cddb`.
-- [ ] Đo thời gian trên GPU, chạy phần dự đoán liên kết trên một đồ thị nhỏ.
+- [x] Tái lập phần dự đoán liên kết (Hình 4).
+- [ ] Chạy CORE và đo thời gian trên GPU.
 - [ ] Chốt bài.
