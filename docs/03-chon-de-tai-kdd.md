@@ -1,6 +1,6 @@
 # Chọn bài báo KDD để tái lập
 
-Cập nhật ngày 26/12/2026. **Đề xuất: DotHash (KDD 2023), dự phòng: EntropyStop (KDD 2024).** Chưa chốt: còn chờ chạy thử và ý kiến giảng viên.
+Cập nhật ngày 26/12/2026. **Đề xuất: DotHash (KDD 2023), dự phòng: EntropyStop (KDD 2024).** Đã chạy thử được một phần Bảng 3 của DotHash trên Kaggle (mục 8). Chưa chốt: còn chờ ý kiến giảng viên.
 
 ## 1. Yêu cầu
 
@@ -75,7 +75,7 @@ Mức cao, trung bình, thấp là đánh giá chủ quan.
 
 | | Bài | Bài toán | Code so với bài | Kaggle | Clarity |
 |---|---|---|---|---|---|
-| 1 | **DotHash**, 2023 ([DOI](https://doi.org/10.1145/3580305.3599314), [arXiv](https://arxiv.org/abs/2305.17310), [code](https://github.com/mikeheddes/dothash)) | Độ tương đồng tập hợp | Đủ phương pháp và baseline; thiếu lệnh chạy cụ thể và code vẽ hình | CPU (ước lượng) | Cao |
+| 1 | **DotHash**, 2023 ([DOI](https://doi.org/10.1145/3580305.3599314), [arXiv](https://arxiv.org/abs/2305.17310), [code](https://github.com/mikeheddes/dothash)) | Độ tương đồng tập hợp | Đủ phương pháp và baseline; thiếu lệnh chạy cụ thể và code vẽ hình | Đã chạy trên CPU; DotHash trên `cddb` mất 1,3–1,5 giờ mỗi lần | Cao |
 | 2 | **EntropyStop**, 2024 ([DOI](https://doi.org/10.1145/3637528.3671943), [code](https://github.com/goldenNormal/EntropyStop-KDD2024)) | Phát hiện ngoại lai | Đủ 4 bảng chính, gồm baseline; thiếu hình tương quan và phần kiểm định | T4, chia nhiều phiên | Trung bình–cao |
 | 3 | **SamRuLe**, 2024 ([DOI](https://doi.org/10.1145/3637528.3671989), [code](https://github.com/VandinLab/SamRuLe)) | Học luật if-then | Đủ 3 nhóm thí nghiệm; thiếu code vẽ hình | CPU, biên dịch C/C++, bỏ 2 dataset lớn | Trung bình |
 | 4 | **Affiliation metrics**, 2022 ([DOI](https://doi.org/10.1145/3534678.3539339), [code](https://github.com/ahstat/affiliation-metrics-py)) | Đánh giá phát hiện bất thường | Thiếu 3 độ đo đối chứng | CPU, vài phút (ước lượng) | Cao |
@@ -120,25 +120,55 @@ Mức cao, trung bình, thấp là đánh giá chủ quan.
 2. **SimHash:** bài mô tả so sánh theo số bit khác nhau. Code (`simhash_jaccard`) đếm số bit cùng bằng 1.
 3. **Kích thước tập trong SimHash:** code lưu `count` (tổng số shingle khác nhau của toàn bộ dữ liệu) thay vì `countt` (số shingle của từng văn bản), nên mọi văn bản có cùng kích thước. Có vẻ là lỗi gõ nhầm.
 
-**Câu hỏi mở rộng cho report:** sau khi sửa SimHash và IDF cho đúng, DotHash còn thắng không? Kết luận có đổi khi các phương pháp dùng cùng số byte không?
+**Câu hỏi mở rộng cho report:** sau khi sửa SimHash và IDF cho đúng, DotHash còn thắng không (kết quả đầu tiên ở mục 8)? Kết luận có đổi khi các phương pháp dùng cùng số byte không?
 
 **Rủi ro:**
 
 - Link tải Facebook và Wikipedia mà PyG dùng không truy cập được ngày 26/12/2026; cần nguồn khác.
-- `requirements.txt` ghim `torch==1.12`, phải chỉnh cho Python mới trên Kaggle.
+- `requirements.txt` ghim `torch==1.12`. Phần khử trùng văn bản chạy được với torch 2.11 có sẵn trên Kaggle; phần dự đoán liên kết chưa thử.
 - Script bắt mọi lỗi và chỉ in ra, nên một lần chạy hỏng vẫn kết thúc bình thường. Phải kiểm tra file kết quả.
 - Bài thiên về thuật toán, không huấn luyện mô hình.
 
 **Phản biện EntropyStop:** AUC trung bình tăng ít (0,741 lên 0,768), và đã có [repo tái lập công khai](https://github.com/Zadkiel-qvux/CS313-EntropyStop-Reproduction), cần hỏi về việc trùng đề tài.
 
-## 8. Mức độ kiểm chứng
+## 8. Kết quả chạy thử DotHash trên Kaggle
 
-- Đã làm: kiểm DOI, đọc cây thư mục và script, đọc bài ở mức lượt 1 trở lên.
-- Chưa làm: chạy code. "Code đầy đủ" ở đây nghĩa là có đủ file, chưa phải đã chạy ra đúng số.
+Chạy ngày 26/12/2026, phần khử trùng văn bản, code của tác giả tại commit `f276340`. Môi trường: CPU 4 nhân, Python 3.13, torch 2.11, torch-hd 5.1.2. Số chiều như bài: 128, 500, 10.000. Mỗi ô là trung bình ± độ lệch chuẩn của Hits@25 trên 5 seed (1–5); không lần chạy nào lỗi.
 
-## 9. Việc cần làm
+| Phương pháp | restaurant, bài | restaurant, chạy lại | cddb, bài | cddb, chạy lại |
+|---|---|---|---|---|
+| MinHash | 0,9598 | 0,9658 ± 0,0040 | 0,9058 | 0,8886 ± 0,0059 |
+| SimHash, code gốc | 0,7745 | 0,7748 ± 0,0230 | 0,6496 | 0,6188 ± 0,0122 |
+| DotHash, code gốc | 0,9819 | 0,9820 ± 0,0000 | 0,9085 | 0,9169 ± 0,0018 |
+| SimHash, chỉ sửa kích thước tập | – | 0,5982 ± 0,0164 | – | 0,0996 ± 0,0059 |
+| SimHash, so tỷ lệ bit trùng | – | **0,9171 ± 0,0215** | – | **0,7475 ± 0,0098** |
+| DotHash, IDF có log | – | 0,9820 ± 0,0000 | – | 0,9035 ± 0,0045 |
+
+**Nhận xét:**
+
+- Thứ hạng DotHash > MinHash > SimHash giống bài trên cả hai dataset. `restaurant` khớp sát; `cddb` lệch 0,01–0,03, chưa rõ lý do.
+- Baseline SimHash trong code yếu hơn cách bài mô tả. So theo tỷ lệ bit trùng thì SimHash tăng khoảng 0,14 và 0,13, nhưng vẫn thấp nhất.
+- Chỉ sửa kích thước tập (điểm lệch 3) làm SimHash kém đi, nên lỗi này không phải nguyên nhân khiến SimHash yếu.
+- Dùng IDF có log đúng công thức trong bài thì DotHash trên `cddb` giảm nhẹ (0,9169 xuống 0,9035), vẫn cao hơn MinHash.
+
+**Thời gian chưa khớp với bài:** trung bình mỗi truy vấn trên CPU Kaggle, tính cả bước ghép tensor như code gốc đo:
+
+| Dataset | MinHash, bài | MinHash, chạy lại | DotHash, bài | DotHash, chạy lại |
+|---|---|---|---|---|
+| restaurant | 0,0014 s | 0,0007 s | 0,0006 s | 0,0481 s |
+| cddb | 0,0094 s | 0,0093 s | 0,0066 s | 0,5014 s |
+
+Bài báo cáo DotHash nhanh hơn MinHash, còn ở đây chậm hơn hàng chục lần. Bảng 3 không ghi đo trên CPU hay GPU, nên cần đo lại trên GPU trước khi kết luận.
+
+## 9. Mức độ kiểm chứng
+
+- Đã làm: kiểm DOI, đọc cây thư mục và script, đọc bài ở mức lượt 1 trở lên; chạy lại 2/3 dataset của Bảng 3 cho DotHash.
+- Chưa làm: dataset CORE, phần dự đoán liên kết (Hình 4, 5), đo thời gian trên GPU. Các bài còn lại trong danh sách chưa chạy code; "code đầy đủ" ở đó chỉ nghĩa là có đủ file.
+
+## 10. Việc cần làm
 
 - [ ] Đọc lượt 1 cho DotHash và EntropyStop.
 - [ ] Hỏi giảng viên: bài thuật toán có được chấp nhận không, có được trùng đề tài không.
-- [ ] Chạy thử DotHash trên `restaurant` và `cddb` (có sẵn trong repo của tác giả).
+- [x] Chạy thử DotHash trên `restaurant` và `cddb`.
+- [ ] Đo thời gian trên GPU, chạy phần dự đoán liên kết trên một đồ thị nhỏ.
 - [ ] Chốt bài.
