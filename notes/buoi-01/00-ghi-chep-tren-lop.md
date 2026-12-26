@@ -42,6 +42,25 @@ Chỉ ghi điều giảng viên nói hoặc có trên slide. Phần tự bổ su
 
 ## 0.5. Các điểm chưa xác nhận
 
+**Cập nhật:** 26/12/2026. **Trạng thái:** chưa điểm nào được xác nhận; người học sẽ kiểm tra sau.
+
+| Nhóm | Nội dung | Kiểm tra bằng | Khi nào |
+|---|---|---|---|
+| A | Cách hiểu quy định và yêu cầu | Hỏi giảng viên | Sớm nhất, ảnh hưởng đồ án |
+| B | Yêu cầu nào thuộc phần nào | Hỏi giảng viên | Sớm nhất |
+| C | Chi tiết điểm, nhóm, paper, demo, báo cáo | Hỏi giảng viên, đề cương | Trước khi chốt nhóm và đề tài |
+| D | Thông tin còn thiếu trong repo | Đề cương, slide | Khi có tài liệu |
+| E | Từ khóa và nội dung note 1–17 | Slide buổi 1 | Khi có slide |
+| F | Điểm kỹ thuật | Tự kiểm tra | Trước khi trích dẫn hoặc làm demo |
+
+**Năm điểm nên kiểm tra trước:**
+
+1. "3 ứng dụng" và "demo bắt buộc" áp dụng cho Group Presentation hay Final Project (A, B).
+2. "Vắng 3 buổi thì cook" nghĩa là gì (A).
+3. Nghĩa của "Sharply" và "model agnostic" (E1).
+4. Các chủ đề ở E1 có nằm trong bài giảng không (E1).
+5. Paper KDD định chọn: đọc toàn văn, kiểm tra mã và dữ liệu (F).
+
 Nhóm A–C: hỏi giảng viên. Nhóm D–E: đối chiếu khi có đề cương và slide. Nhóm F: tự kiểm tra.
 
 Xác nhận xong điểm nào thì tick, rồi sửa lại mục 0.1, 0.2 và [`docs/01-de-cuong.md`](../../docs/01-de-cuong.md).
@@ -107,7 +126,26 @@ Xác nhận xong điểm nào thì tick, rồi sửa lại mục 0.1, 0.2 và [`
 
 ### E. Nội dung note chưa đối chiếu với slide
 
-**Trạng thái:** slide sẽ có sau buổi 1. Tới lúc đó, coi toàn bộ note 1–15 là kiến thức nền, **không** phải nội dung giảng viên đã dạy.
+**Trạng thái:** slide sẽ có sau buổi 1. Tới lúc đó, coi toàn bộ note 1–17 là kiến thức nền, **không** phải nội dung giảng viên đã dạy.
+
+#### E1. Từ khóa được hiểu thế nào?
+
+Note 8–17 được viết từ các từ khóa ngắn, chưa rõ là nội dung giảng viên dạy hay chủ đề tự tìm hiểu thêm.
+
+| Từ khóa ghi lại | Đang hiểu là | Khả năng khác | Note | Đúng? |
+|---|---|---|---|---|
+| model centric AI | Giữ dữ liệu, cải thiện mô hình | | 8 | ? |
+| data centric | Giữ mô hình, cải thiện dữ liệu | | 9 | ? |
+| data valuation | Đo đóng góp của từng mẫu | Định giá bán dữ liệu (data pricing) | 10 | ? |
+| "Sharply" | **Shapley** | Một từ khác nghe gần giống | 11 | ? |
+| model agnostic | Giải thích mô hình hộp đen | Định giá dữ liệu không phụ thuộc mô hình; MAML | 12 | ? |
+| LAVA | Bài định giá dữ liệu, ICLR 2023 | Phương pháp khác cùng tên | 13 | ? |
+| itemset và "sequental" | Tập mục phổ biến và mẫu tuần tự | Mô hình chuỗi, gợi ý tuần tự | 14 | ? |
+| "mining methodoloy" | Nhóm vấn đề phương pháp trong giáo trình Han | Quy trình (KDD, CRISP-DM); phương pháp nghiên cứu | 15 | ? |
+| graph mining | Khai thác đồ thị nói chung | Chỉ đồ thị con phổ biến | 16 | ? |
+| data mining functionalities | Các loại mẫu khai thác được, theo Han | Trùng với "data mining tasks" ở note 5 | 17 | ? |
+
+#### E2. Đối chiếu từng note
 
 | Note | Cần kiểm tra trên slide | Có trong bài? | Khớp? |
 |---|---|---|---|
@@ -126,6 +164,8 @@ Xác nhận xong điểm nào thì tick, rồi sửa lại mục 0.1, 0.2 và [`
 | [13](13-lava.md) | Đang hiểu là bài LAVA về định giá dữ liệu (ICLR 2023), không phải LAVA khác | ? | ? |
 | [14](14-itemset-va-mau-tuan-tu.md) | Thuật toán nào phải chạy tay; `minsup` tính theo ≥ hay > | ? | ? |
 | [15](15-mining-methodology.md) | Đang hiểu là nhóm vấn đề "Mining methodology" trong giáo trình Han. Tên và số lượng các vấn đề chưa so với sách | ? | ? |
+| [16](16-graph-mining.md) | Lớp dạy phần nào: PageRank, cộng đồng, đồ thị con phổ biến hay GNN? Có phải chạy tay không? | ? | ? |
+| [17](17-data-mining-functionalities.md) | Lớp liệt kê mấy chức năng, gộp thế nào? Có dạy AOI, t-weight/d-weight, Kulczynski không? | ? | ? |
 
 **Khi có slide, làm theo thứ tự:**
 
@@ -137,12 +177,25 @@ Xác nhận xong điểm nào thì tick, rồi sửa lại mục 0.1, 0.2 và [`
 
 ### F. Điểm kỹ thuật chưa kiểm chứng đủ
 
-- [ ] **Paper KDD** trong các note được chọn theo **tiêu đề**, chưa đọc toàn văn. Phải đọc trước khi trích dẫn hoặc chọn làm đồ án. Paper có mã và dữ liệu công khai hay không cũng chưa kiểm tra.
-- [ ] **Note 13 (LAVA):** kết quả nhãn sai (LAVA 79%, KNN-Shapley 96%) **ngược** với kết luận của bài báo. Bản viết lại dùng pixel trên bộ nhỏ, chưa chạy mã của tác giả hay đặc trưng từ mạng sâu. Tốc độ cũng chưa kiểm chứng.
-- [ ] **Note 8–13:** thí nghiệm chạy trên bộ dữ liệu nhỏ, lỗi (nếu có) do ta tạo ra. Chưa thử trên dữ liệu thật có lỗi tự nhiên.
-- [ ] **Note 14:** chỉ có ví dụ tính tay, chưa chạy trên dữ liệu thật.
-- [ ] **Note 15, phần A:** viết theo hiểu biết về giáo trình Han, chưa mở sách để so từng mục.
-- [ ] **Liên kết tài liệu:** một số trang DOI của nhà xuất bản chặn kiểm tra tự động (lỗi 403 hoặc 503), nên chưa xác nhận mở được. Bấm thử khi cần dùng.
+**Nguồn và trích dẫn**
+
+- [ ] **Paper KDD** trong các note được chọn theo **tiêu đề**, chưa đọc toàn văn. Paper có mã và dữ liệu công khai hay không cũng chưa kiểm tra.
+- [ ] **Cột "Chức năng" ở note 17, mục 17.10** là suy đoán từ tiêu đề paper.
+- [ ] **Giáo trình Han:** note 15 (phần A) và note 17 viết theo hiểu biết, chưa mở sách. Số lượng, tên và cách gộp các mục có thể khác.
+- [ ] **Bài gốc của thuật toán:** ở note 14–17, thông tin thư mục (tên, năm, trang) của phần lớn bài đã kiểm qua DOI, nhưng phần mô tả thuật toán chưa đối chiếu với toàn văn. Hội nghị của các bài chỉ có link arXiv cũng chưa kiểm.
+- [ ] **Liên kết:** một số trang DOI của nhà xuất bản chặn kiểm tra tự động (lỗi 403 hoặc 503), nên chưa xác nhận mở được.
+
+**Thí nghiệm**
+
+- [ ] **Note 8–13:** bộ dữ liệu nhỏ; lỗi trong dữ liệu (nếu có) do ta tạo ra. Chưa thử trên dữ liệu có lỗi tự nhiên.
+- [ ] **Note 13 (LAVA):** kết quả nhãn sai (LAVA 79%, KNN-Shapley 96%) **ngược** với kết luận của bài báo. Bản viết lại dùng pixel, chưa chạy mã của tác giả hay đặc trưng từ mạng sâu. Tốc độ cũng chưa kiểm chứng.
+- [ ] **Note 13:** hai lời giải thích còn là phỏng đoán: vì sao KNN-Shapley khó thấy ảnh nhiễu, và vì sao bỏ 50% lại thua bỏ ngẫu nhiên.
+- [ ] **Note 16:** chỉ chạy trên mạng 34 đỉnh, chưa thử GNN; bốn cách dự đoán liên kết đứng đầu chưa phân biệt được.
+
+**Chưa có thí nghiệm**
+
+- [ ] **Note 14:** chỉ có ví dụ tính tay. Có thể chạy trên Online Retail (cần tải dữ liệu).
+- [ ] **Note 15 và 17:** số liệu ví dụ (email A/B, khách rời bỏ, sữa và cà phê) là tự đặt để minh họa, **không** trích dẫn như số liệu thật.
 
 ## 0.6. Khác biệt so với đề cương
 

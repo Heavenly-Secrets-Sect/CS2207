@@ -142,7 +142,7 @@ Thường không có nhãn, nên hãy nhờ chuyên gia kiểm tra nhóm điểm
 |---|---|
 | Hệ gợi ý | Gợi ý phim theo người dùng tương tự |
 | Khai thác văn bản | Phân tích cảm xúc, chủ đề |
-| Khai thác đồ thị và liên kết | PageRank, phát hiện cộng đồng |
+| Khai thác đồ thị và liên kết | PageRank, phát hiện cộng đồng ([note 16](16-graph-mining.md)) |
 | Chuỗi thời gian | Dự báo nhu cầu |
 | Luồng dữ liệu | Phát hiện thay đổi trên dữ liệu đến liên tục |
 
@@ -174,6 +174,7 @@ Mỗi tình huống là bài toán gì?
 
 ## Liên kết trong repo
 
+- Khung chức năng, đặc trưng hóa, phân biệt, tương quan: [note 17](17-data-mining-functionalities.md)
 - Quy trình đầy đủ của ví dụ Online Retail: [note 3](03-kham-pha-tri-thuc-kdd.md), mục 3.6
 - Vì sao phải log trước khi phân cụm: [note 4](04-ky-thuat-tien-xu-ly.md), mục 4.7
 

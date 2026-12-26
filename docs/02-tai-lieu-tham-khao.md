@@ -183,6 +183,40 @@ Bắt đầu từ chương mở đầu của giáo trình Han (mục A), phần 
 | Dietterich (1998). *Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms*. Neural Computation 10(7), 1895–1923 | So hai mô hình phân lớp | [DOI](https://doi.org/10.1162/089976698300017197) |
 | Demšar (2006). *Statistical Comparisons of Classifiers over Multiple Data Sets*. JMLR 7, 1–30 | So nhiều mô hình trên nhiều bộ dữ liệu. **Đọc trước** khi làm thí nghiệm | [JMLR](https://www.jmlr.org/papers/v7/demsar06a.html) |
 
+## B10. Graph mining (note 16)
+
+| Bài | Vì sao đọc | Liên kết |
+|---|---|---|
+| Leskovec, Rajaraman, Ullman. *Mining of Massive Datasets* | Chương về phân tích liên kết và mạng xã hội. **Đọc trước** | [Trang sách](http://www.mmds.org/) |
+| Brin, Page (1998). *The anatomy of a large-scale hypertextual Web search engine*. Computer Networks and ISDN Systems 30(1–7), 107–117 | PageRank | [DOI](https://doi.org/10.1016/S0169-7552%2898%2900110-X) |
+| Zachary (1977). *An Information Flow Model for Conflict and Fission in Small Groups*. J. Anthropological Research 33(4), 452–473 | Dữ liệu karate club | [DOI](https://doi.org/10.1086/jar.33.4.3629752) |
+| Newman, Girvan (2004). *Finding and evaluating community structure in networks*. Physical Review E 69(2), 026113 | Modularity | [DOI](https://doi.org/10.1103/PhysRevE.69.026113) |
+| Blondel và cộng sự (2008). *Fast unfolding of communities in large networks*. J. Statistical Mechanics, P10008 | Louvain | [DOI](https://doi.org/10.1088/1742-5468/2008/10/P10008) |
+| Traag, Waltman, van Eck (2019). *From Louvain to Leiden: guaranteeing well-connected communities*. Scientific Reports 9 | Leiden | [DOI](https://doi.org/10.1038/s41598-019-41695-z) |
+| Fortunato (2010). *Community detection in graphs*. Physics Reports 486(3–5), 75–174 | Tổng quan phát hiện cộng đồng | [DOI](https://doi.org/10.1016/j.physrep.2009.11.002) |
+| Liben-Nowell, Kleinberg (2007). *The link-prediction problem for social networks*. JASIST 58(7), 1019–1031 | Dự đoán liên kết | [DOI](https://doi.org/10.1002/asi.20591) |
+| Kempe, Kleinberg, Tardos (2003). *Maximizing the spread of influence through a social network*. KDD, 137–146 | Lan truyền ảnh hưởng | [DOI](https://doi.org/10.1145/956750.956769) |
+| Barabási, Albert (1999). *Emergence of Scaling in Random Networks*. Science 286, 509–512 | Hub và gắn kết ưu tiên | [DOI](https://doi.org/10.1126/science.286.5439.509) |
+| Yan, Han (2002). *gSpan: graph-based substructure pattern mining*. ICDM, 721–724 | Đồ thị con phổ biến | [DOI](https://doi.org/10.1109/ICDM.2002.1184038) |
+| Perozzi, Al-Rfou, Skiena (2014). *DeepWalk*. KDD, 701–710 | Embedding bằng đi bộ ngẫu nhiên | [DOI](https://doi.org/10.1145/2623330.2623732) |
+| Grover, Leskovec (2016). *node2vec*. KDD, 855–864 | Mở rộng DeepWalk | [DOI](https://doi.org/10.1145/2939672.2939754) |
+| Kipf, Welling (2017). *Semi-Supervised Classification with Graph Convolutional Networks*. ICLR | GCN | [arXiv](https://arxiv.org/abs/1609.02907) |
+| Hamilton, Ying, Leskovec (2017). *Inductive Representation Learning on Large Graphs*. NeurIPS | GraphSAGE | [arXiv](https://arxiv.org/abs/1706.02216) |
+| Xu và cộng sự (2019). *How Powerful are Graph Neural Networks?* ICLR | GIN | [arXiv](https://arxiv.org/abs/1810.00826) |
+
+## B11. Các chức năng khai thác dữ liệu (note 17)
+
+Bắt đầu từ chương mở đầu của giáo trình Han (mục A), phần các loại mẫu có thể khai thác.
+
+| Bài | Vì sao đọc | Liên kết |
+|---|---|---|
+| Han, Cai, Cercone (1993). *Data-driven discovery of quantitative rules in relational databases*. IEEE TKDE 5(1), 29–40 | Quy nạp theo thuộc tính | [DOI](https://doi.org/10.1109/69.204089) |
+| Gray và cộng sự (1997). *Data Cube*. DMKD 1(1), 29–53 | Nền tảng của OLAP nhiều chiều | [DOI](https://doi.org/10.1023/A:1009726021843) |
+| Brin, Motwani, Silverstein (1997). *Beyond market baskets*. SIGMOD, 265–276 | Từ luật kết hợp đến tương quan | [DOI](https://doi.org/10.1145/253260.253327) |
+| Tan, Kumar, Srivastava (2002). *Selecting the right interestingness measure for association patterns*. KDD, 32–41 | So sánh các thước đo | [DOI](https://doi.org/10.1145/775047.775053) |
+| Wu, Chen, Han (2010). *Re-examination of interestingness measures in pattern mining: a unified framework*. DMKD 21(3), 371–397 | Thước đo không phụ thuộc null-transaction, IR | [DOI](https://doi.org/10.1007/s10618-009-0161-2) |
+| Gama và cộng sự (2014). *A survey on concept drift adaptation*. ACM Computing Surveys 46(4), 1–37 | Concept drift | [DOI](https://doi.org/10.1145/2523813) |
+
 ## C. Công cụ và dữ liệu
 
 - scikit-learn: [tiền xử lý](https://scikit-learn.org/stable/modules/preprocessing.html), [các lỗi thường gặp](https://scikit-learn.org/stable/common_pitfalls.html) (có phần rò rỉ dữ liệu).
