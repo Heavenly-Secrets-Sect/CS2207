@@ -94,6 +94,7 @@ print(model.fit(X_train, y_train).score(X_test, y_test))
 ## Liên kết trong repo
 
 - Quy trình KDD và CRISP-DM: [`01-tong-quan-khai-thac-du-lieu.md`](01-tong-quan-khai-thac-du-lieu.md), mục 1.2
+- Kỹ thuật chi tiết và ví dụ tính: [`04-ky-thuat-tien-xu-ly.md`](04-ky-thuat-tien-xu-ly.md)
 
 ## Tài liệu bổ sung
 

@@ -10,4 +10,4 @@ Mỗi note kiến thức có ba phần: **nội dung chính**, **liên kết tro
 
 | Buổi | Ngày học | Chủ đề | Thư mục |
 |---|---|---|---|
-| 1 | _chưa điền_ | Tổng quan khai thác dữ liệu (dự kiến, chưa đối chiếu đề cương) | [`buoi-01/`](buoi-01/README.md) |
+| 1 | _chưa điền_ | Tổng quan, Knowledge Discovery, Preprocessing, Data Mining Tasks, phép biến đổi và phân phối chuẩn, OCR/HTR/HTG, model-centric và data-centric AI, data valuation, Shapley/SHAP, model-agnostic, LAVA, itemset và mẫu tuần tự, mining methodology, graph mining, data mining functionalities, classification và regression, xác suất có điều kiện, mô hình AI là hàm số (dự kiến, chưa đối chiếu đề cương) | [`buoi-01/`](buoi-01/README.md) |

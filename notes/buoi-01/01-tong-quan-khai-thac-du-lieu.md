@@ -91,6 +91,8 @@ Hai luật có cùng support và confidence, nhưng chỉ luật đầu có lift
 ## Liên kết trong repo
 
 - Dữ liệu và tiền xử lý: [`02-du-lieu-va-tien-xu-ly.md`](02-du-lieu-va-tien-xu-ly.md)
+- Đào sâu quy trình KDD: [`03-kham-pha-tri-thuc-kdd.md`](03-kham-pha-tri-thuc-kdd.md)
+- Đào sâu từng bài toán: [`05-cac-bai-toan-khai-thac.md`](05-cac-bai-toan-khai-thac.md)
 
 ## Tài liệu bổ sung
 
