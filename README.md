@@ -17,5 +17,6 @@ Repo dùng để học và lưu tài liệu môn này.
 |---|---|
 | [`docs/01-de-cuong.md`](docs/01-de-cuong.md) | Tóm tắt đề cương (khung, chờ đề cương chính thức) |
 | [`docs/02-tai-lieu-tham-khao.md`](docs/02-tai-lieu-tham-khao.md) | Giáo trình, bài báo, công cụ, dữ liệu |
+| [`docs/03-chon-de-tai-kdd.md`](docs/03-chon-de-tai-kdd.md) | Tiêu chí và danh sách bài KDD để tái lập |
 | [`notes/README.md`](notes/README.md) | Mục lục ghi chú và quy ước |
 | [`notes/buoi-01/`](notes/buoi-01/README.md) | Buổi 1: tổng quan khai thác dữ liệu |
