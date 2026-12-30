@@ -135,7 +135,7 @@ Mức cao, trung bình, thấp là đánh giá chủ quan.
 
 ### 8.1. Khử trùng văn bản (Bảng 3)
 
-Code của tác giả tại commit `f276340`. Môi trường: CPU 4 nhân, Python 3.13, torch 2.11, torch-hd 5.1.2. Số chiều như bài: 128, 500, 10.000. Mỗi ô là trung bình ± độ lệch chuẩn của Hits@25 trên 5 seed (1–5); không lần chạy nào lỗi.
+Code của tác giả tại commit `f276340`. Môi trường: CPU 4 nhân, Python 3.13, torch 2.11, torch-hd 5.1.2. Số chiều như bài: 128, 500, 10.000. Mỗi ô là trung bình ± độ lệch chuẩn của Hits@25 trên 5 seed (1–5); không lần chạy nào trên hai dataset này lỗi.
 
 | Phương pháp | restaurant, bài | restaurant, chạy lại | cddb, bài | cddb, chạy lại |
 |---|---|---|---|---|
@@ -153,22 +153,21 @@ Code của tác giả tại commit `f276340`. Môi trường: CPU 4 nhân, Pytho
 - Chỉ sửa kích thước tập (điểm lệch 3) làm SimHash kém đi, nên lỗi này không phải nguyên nhân khiến SimHash yếu.
 - Dùng IDF có log đúng công thức trong bài thì DotHash trên `cddb` giảm nhẹ (0,9169 xuống 0,9035), vẫn cao hơn MinHash.
 
-**CORE.** Mỗi lần chạy, code chỉ lấy 10.000 văn bản từ vị trí `start` (mặc định 0) cùng các bản trùng của chúng; bài không nói đã dùng đoạn nào của 1,3 triệu văn bản. Hits@25 trên GPU T4:
+**CORE.** Mỗi lần chạy, code chỉ lấy 10.000 văn bản từ vị trí `start` (mặc định 0) cùng các bản trùng của chúng; bài không nói đã dùng đoạn nào. Vì vậy chạy **toàn bộ 1.315.205 văn bản, chia thành 132 đoạn** không chồng nhau, seed 1. Trung bình các đoạn:
 
-| Đoạn bắt đầu từ | Seed | MinHash | SimHash | DotHash |
+| Chỉ số | MinHash | DotHash | SimHash | Số đoạn DotHash hơn MinHash |
 |---|---|---|---|---|
-| *Bài báo* | | 0,6246 | 0,3991 | 0,6286 |
-| 0 | 5 | 0,6019 ± 0,0022 | 0,3754 ± 0,0020 | 0,5884 ± 0,0005 |
-| 250.000 | 1 | 0,6084 | 0,3785 | lỗi |
-| 500.000 | 1 | 0,6137 | 0,3735 | 0,6059 |
-| 750.000 | 1 | 0,6311 | 0,3912 | lỗi |
-| 1.000.000 | 1 | 0,6206 | 0,3724 | 0,6316 |
+| *Hits@25, bài báo* | 0,6246 | 0,6286 | 0,3991 | |
+| Hits@5 | 0,5573 | 0,5584 | 0,3397 | 71/132 |
+| **Hits@25** | **0,6182** | 0,6125 | 0,3782 | 34/132 |
+| Hits@50 | **0,6358** | 0,6257 | 0,3950 | 21/132 |
 
-- **DotHash không hơn MinHash một cách ổn định trên CORE:** thấp hơn ở 2 trong 3 đoạn so được, cao hơn ở 1 đoạn. Bài viết DotHash vượt MinHash trên mọi dataset; với CORE, điều này phụ thuộc đoạn được chọn. SimHash luôn thấp nhất.
-- **Hai lỗi** là do code gốc không xử lý văn bản không có shingle nào (vector sai kích thước). Chưa sửa.
-- **Bộ nhớ:** code gốc giữ vector của mọi shingle trên GPU (410.252 shingle, khoảng 16,4 GB), vượt 14,6 GB của T4. Trừ đoạn 1.000.000, các lần chạy DotHash giữ vector này ở RAM. Ở đoạn 1.000.000, code gốc và bản sửa cho 0,6316 và 0,6313.
+- **Không tái lập được tuyên bố DotHash vượt MinHash trên CORE.** Ở Hits@25, MinHash cao hơn trung bình 0,005 (khoảng tin cậy 95%: 0,0005–0,010; bootstrap theo khối 10 đoạn liên tiếp, đã phá hòa ngẫu nhiên). Chênh lệch nhỏ, nhưng ngược chiều với bài.
+- **Kết quả phụ thuộc đoạn:** DotHash hơn MinHash ở 8/100 đoạn trước vị trí 1.000.000 và 27/32 đoạn từ vị trí đó trở đi (phá hòa ngẫu nhiên). Đoạn sau cũng nhỏ hơn (từ khoảng 25.000 xuống 10.000 văn bản), nên chưa tách được ảnh hưởng của vị trí và kích thước.
+- **Điểm hòa:** MinHash 128 chiều chỉ có 129 mức điểm. Cùng code gốc, cùng seed, đoạn 1.000.000: Hits@25 là 0,6206 trên GPU và 0,6278 trên CPU, do `torch.topk` xếp điểm hòa khác nhau. Mức này lớn hơn khoảng cách 0,004 giữa hai phương pháp trong bài. Phá hòa ngẫu nhiên cho trung bình 0,6179, không đổi kết luận.
+- **Cách tính:** bản viết lại theo lô (nhân ma trận thay cho lặp từng truy vấn), giữ nguyên cách chọn văn bản, công thức và cách chấm. MinHash và SimHash trùng code gốc trên CPU đến mọi chữ số (đoạn 1.000.000); DotHash lệch tối đa 0,002 so với code gốc trên GPU ở các đoạn đã so. Văn bản không có shingle nào nhận vector 0; code gốc báo lỗi ở trường hợp này (67 văn bản trong toàn bộ các đoạn).
 
-**Thời gian mỗi truy vấn** (giây, tính cả bước ghép tensor như code gốc đo). CORE lấy đoạn 0:
+**Thời gian mỗi truy vấn** (giây, tính cả bước ghép tensor như code gốc đo). CORE lấy đoạn 0, đo bằng code gốc; DotHash giữ vector shingle ở RAM vì chúng cần khoảng 16,4 GB, vượt bộ nhớ T4:
 
 | Dataset | MinHash: bài / GPU / CPU | SimHash: bài / GPU / CPU | DotHash: bài / GPU / CPU |
 |---|---|---|---|
@@ -180,18 +179,20 @@ Bài không ghi thiết bị ở Bảng 3; số liệu khớp với GPU. Trên G
 
 ### 8.2. Dự đoán liên kết (Hình 4)
 
-Chạy `link_prediction.py` của tác giả trên CPU Kaggle: 6 đồ thị, 4 phương pháp chính xác, 6 phương pháp sketch, số chiều 8–4096, seed 1–5. Tổng cộng 378 cấu hình, 1.874 lần chạy, không lần nào lỗi. Bài không có bảng số cho Hình 4, nên giá trị của bài được đọc từ tọa độ các điểm trong hình vector của file PDF.
+Chạy `link_prediction.py` của tác giả trên CPU Kaggle: 6 đồ thị, 4 phương pháp chính xác, 6 phương pháp sketch, số chiều 8–4096, seed 1–5. Tổng cộng đủ 384 cấu hình, 1.904 lần chạy, không lần nào lỗi. Bài không có bảng số cho Hình 4, nên giá trị của bài được đọc từ tọa độ các điểm trong hình vector của file PDF.
 
 **Đã sửa so với code gốc:** nguồn tải Facebook, Wikipedia; đổi tensor sang numpy khi gọi SciPy (bản mới không nhận tensor). Không sửa phép tính.
 
-**Thiếu:** Proteins ở 4096 chiều (6 cấu hình) vì hết RAM; Kaggle có khoảng 30 GB, bài dùng máy 93 GB. Các phương pháp chính xác trên Proteins chỉ chạy 1 lần vì không có yếu tố ngẫu nhiên.
+**Proteins ở 4096 chiều** vượt RAM của Kaggle (khoảng 30 GB; bài dùng máy 93 GB), nên tính từng khối 1024 chiều rồi gộp tích vô hướng, tương đương về phân phối. Kiểm chứng ở 2048 chiều, 5 seed, Hits@100: DotHash AA 0,3067 ± 0,0041 (chia khối) và 0,3060 ± 0,0092 (code gốc); MinHash 0,2114 và 0,2121.
 
-Hits@K ở số chiều cao nhất chạy được. AA là Adamic-Adar; ô ghi "bài / chạy lại":
+Các phương pháp chính xác trên Proteins chỉ chạy 1 lần vì không có yếu tố ngẫu nhiên.
+
+Hits@K ở 4096 chiều. AA là Adamic-Adar; ô ghi "bài / chạy lại":
 
 | Đồ thị | K | Chiều | AA chính xác | DotHash AA | MinHash | SimHash | Lệch trung bình mọi cấu hình |
 |---|---|---|---|---|---|---|---|
 | Drugs | 20 | 4096 | 0,186 / 0,186 | 0,191 / 0,197 | 0,000 / 0,000 | 0,001 / 0,001 | 0,003 |
-| Proteins | 100 | 2048 | 0,325 / 0,325 | 0,298 / 0,306 | 0,212 / 0,212 | 0,000 / 0,000 | 0,001 |
+| Proteins | 100 | 4096 | 0,325 / 0,325 | 0,315 / 0,318 | 0,207 / 0,212 | 0,000 / 0,000 | 0,002 |
 | Epinions | 100 | 4096 | 0,712 / 0,712 | 0,670 / 0,664 | 0,481 / 0,481 | 0,055 / 0,055 | 0,004 |
 | Slashdot | 100 | 4096 | 0,826 / 0,826 | 0,664 / 0,658 | 0,250 / 0,250 | 0,045 / 0,045 | 0,004 |
 | Facebook | 20 | 4096 | 0,682 / 0,682 | 0,664 / 0,678 | 0,514 / 0,512 | 0,001 / 0,001 | 0,009 |
@@ -209,7 +210,7 @@ Hits@K ở số chiều cao nhất chạy được. AA là Adamic-Adar; ô ghi "
 | Đồ thị | AA chính xác | DotHash AA | MinHash | Chiều |
 |---|---|---|---|---|
 | Drugs | 4,6 s | 34,4 s | 70,6 s | 4096 |
-| Proteins | 34,6 s | 333,1 s | 654,5 s | 2048 |
+| Proteins (chia khối) | 34,6 s | 651,7 s | 1.257,1 s | 4096 |
 | Epinions | 0,2 s | 17,7 s | 26,9 s | 4096 |
 | Slashdot | 0,4 s | 22,9 s | 36,3 s | 4096 |
 | Facebook | 0,1 s | 7,0 s | 11,6 s | 4096 |
@@ -220,17 +221,18 @@ Hits@K ở số chiều cao nhất chạy được. AA là Adamic-Adar; ô ghi "
 
 ### 8.3. Thời gian trên GPU (Hình 5)
 
-Chạy 5 đồ thị (không có Proteins), 5 seed, GPU T4. Tổng thời gian ở 4096 chiều:
+GPU T4. Tổng thời gian ở 4096 chiều, 5 seed; riêng Proteins ở 1024 chiều, 3 seed (MinHash 1 seed), vì từ 2048 chiều DotHash và SimHash hết bộ nhớ GPU:
 
 | Đồ thị | DotHash AA, GPU | MinHash, GPU | SimHash, GPU | AA chính xác, CPU |
 |---|---|---|---|---|
+| Proteins (1024 chiều) | 4,3 s | 206,0 s | 4,6 s | 34,6 s |
 | Drugs | 0,70 s | 39,05 s | 0,69 s | 4,60 s |
 | Slashdot | 0,41 s | 27,43 s | 0,38 s | 0,43 s |
 | Epinions | 0,30 s | 21,54 s | 0,29 s | 0,24 s |
 | Facebook | 0,13 s | 8,46 s | 0,15 s | 0,14 s |
 | Wikipedia | 0,12 s | 7,32 s | 0,15 s | 0,19 s |
 
-- DotHash trên GPU chỉ hơn hẳn cách chính xác trên CPU ở Drugs, đồ thị có bậc cao (trung vị 446). Ở đồ thị thưa, hai cách ngang nhau. Bài không báo thời gian của cách chính xác. Câu hỏi tốt cho report: khi nào thật sự cần sketch?
+- DotHash trên GPU hơn hẳn cách chính xác trên CPU ở hai đồ thị nhiều cạnh nhất: Proteins (khoảng 8 lần, Hits@100 0,271 so với 0,325) và Drugs (khoảng 6,5 lần). Ở bốn đồ thị nhỏ hơn, hai cách gần ngang nhau. Bài không báo thời gian của cách chính xác. Câu hỏi tốt cho report: khi nào thật sự cần sketch?
 - MinHash trên GPU chậm hơn nhiều so với Hình 5 của bài, vì code công khai luôn tạo sketch MinHash trên CPU. Không nên coi khoảng cách này là lợi thế thật của DotHash.
 
 ### 8.4. Kết luận về khả năng tái lập
@@ -238,7 +240,7 @@ Chạy 5 đồ thị (không có Proteins), 5 seed, GPU T4. Tổng thời gian �
 | Tuyên bố của bài | Kết quả |
 |---|---|
 | DotHash vượt MinHash, SimHash trong dự đoán liên kết khi đủ số chiều | Tái lập được, cả 6 đồ thị |
-| DotHash chính xác hơn trong khử trùng văn bản, mọi dataset | Đúng với restaurant, cddb; CORE phụ thuộc đoạn dữ liệu |
+| DotHash chính xác hơn trong khử trùng văn bản, mọi dataset | Đúng với restaurant, cddb; không đúng với CORE (gần ngang, MinHash nhỉnh hơn) |
 | DotHash nhanh hơn trong khử trùng văn bản | Đúng trên GPU, sai trên CPU |
 | SimHash kém nhất trong khử trùng văn bản | Tái lập được, nhưng SimHash trong code yếu hơn mô tả trong bài |
 
@@ -246,8 +248,8 @@ Chạy 5 đồ thị (không có Proteins), 5 seed, GPU T4. Tổng thời gian �
 
 ## 9. Mức độ kiểm chứng
 
-- Đã làm: kiểm DOI, đọc cây thư mục và script, đọc bài ở mức lượt 1 trở lên; chạy lại Bảng 3, Hình 4 và 5/6 đồ thị của Hình 5 cho DotHash.
-- Chưa làm: Proteins ở 4096 chiều và trên GPU; hai đoạn CORE bị lỗi văn bản trống; các đoạn CORE còn lại. Giá trị Hình 4 của bài là số đọc từ hình. Các bài còn lại trong danh sách chưa chạy code; "code đầy đủ" ở đó chỉ nghĩa là có đủ file.
+- Đã làm: kiểm DOI, đọc cây thư mục và script, đọc bài ở mức lượt 1 trở lên; chạy lại đủ Bảng 3 (toàn bộ CORE), Hình 4 và Hình 5 cho DotHash.
+- Giới hạn: Proteins trên GPU chỉ tới 1024 chiều với DotHash; mỗi đoạn CORE chạy 1 seed (5 seed ở đoạn 0 cho độ lệch chuẩn khoảng 0,002). Giá trị Hình 4 của bài là số đọc từ hình. Các bài còn lại trong danh sách chưa chạy code; "code đầy đủ" ở đó chỉ nghĩa là có đủ file.
 
 ## 10. Việc cần làm
 
@@ -255,5 +257,5 @@ Chạy 5 đồ thị (không có Proteins), 5 seed, GPU T4. Tổng thời gian �
 - [ ] Hỏi giảng viên: bài thuật toán có được chấp nhận không, có được trùng đề tài không.
 - [x] Chạy thử DotHash trên `restaurant` và `cddb`.
 - [x] Tái lập phần dự đoán liên kết (Hình 4).
-- [x] Chạy CORE và đo thời gian trên GPU.
+- [x] Chạy toàn bộ CORE, Proteins 4096 chiều và đo thời gian trên GPU.
 - [ ] Chốt bài.
